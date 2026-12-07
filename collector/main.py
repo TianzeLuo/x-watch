@@ -81,6 +81,15 @@ async def run() -> int:
             if row["id"] not in seen:
                 uniq.setdefault(row["id"], row)
         fresh = list(uniq.values())
+
+        # 老条目这次如果拿到了更完整的正文（长推文的 note 文本），就地补全
+        fetched_by_id = {row["id"]: row for row in rows}
+        for item in items:
+            row = fetched_by_id.get(item["id"])
+            if row and len(row.get("text") or "") > len(item.get("text") or ""):
+                item["text"] = row["text"]
+                if row.get("media"):
+                    item["media"] = row["media"]
         counts["fetched"] = len(rows)
         counts["new"] = len(fresh)
 

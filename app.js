@@ -216,7 +216,6 @@
           .join("")}</div>`
       : "";
 
-    const long = (it.text || "").length > 220;
     const textId = `t-${esc(it.id)}`;
 
     return `
@@ -230,8 +229,8 @@
           <span class="time" title="${esc(stamp(it.created_at))}">${rel(it.created_at)}</span>
         </div>
         ${it.zh ? `<p class="zh">${esc(it.zh)}</p>` : ""}
-        <p class="text${long ? " clamped" : ""}" id="${textId}">${esc(it.text)}</p>
-        ${long ? `<button class="more" data-target="${textId}">展开全文</button>` : ""}
+        <p class="text clamped" id="${textId}">${esc(it.text)}</p>
+        <button class="more" data-target="${textId}" hidden>展开全文</button>
         ${it.context ? `<blockquote class="quote">↳ ${esc(it.context)}</blockquote>` : ""}
         ${media}
         <div class="card__foot">
@@ -239,6 +238,32 @@
           <a class="link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">在 X 上看 →</a>
         </div>
       </article>`;
+  }
+
+  const expanded = new Set();
+
+  // 按实际布局测量：只有真的超过 5 行才保留"展开全文"，
+  // 否则按钮点了没反应，属于骗人。
+  function applyClamp() {
+    document.querySelectorAll("#list article").forEach((article) => {
+      const p = article.querySelector(".text");
+      const btn = article.querySelector(".more");
+      if (!p || !btn) return;
+      p.classList.remove("clamped");
+      const natural = p.scrollHeight;
+      const cs = getComputedStyle(p);
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.6 || 24;
+      const limit = lh * 5 + 2;
+      const need = natural > limit;
+      btn.hidden = !need;
+      if (!need) return;
+      if (expanded.has(p.id)) {
+        btn.textContent = "收起";
+      } else {
+        p.classList.add("clamped");
+        btn.textContent = "展开全文";
+      }
+    });
   }
 
   function renderList() {
@@ -251,6 +276,7 @@
       return;
     }
     list.innerHTML = rows.map(card).join("");
+    applyClamp();
   }
 
   function renderStats() {
@@ -315,6 +341,8 @@
     const p = document.getElementById(btn.dataset.target);
     if (!p) return;
     const clamped = p.classList.toggle("clamped");
+    if (clamped) expanded.delete(p.id);
+    else expanded.add(p.id);
     btn.textContent = clamped ? "展开全文" : "收起";
   });
 
@@ -326,6 +354,12 @@
       state.q = q.value;
       renderList();
     }, 120);
+  });
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(applyClamp, 150);
   });
 
   setInterval(() => {

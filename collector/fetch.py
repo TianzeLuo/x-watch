@@ -62,12 +62,28 @@ def _media(tweet) -> list[dict]:
     return out
 
 
+def full_text(tweet) -> str:
+    """长推文（note tweet）在 tweet.text 里只有前 275 个字符，完整正文在 full_text。"""
+    try:
+        note = tweet.full_text
+    except Exception:  # noqa: BLE001
+        note = None
+    return note or getattr(tweet, "text", "") or ""
+
+
+def clean_text(raw: str) -> str:
+    """压掉多余空白，但保留段落换行（前端是 pre-wrap）。"""
+    text = (raw or "").replace("\r\n", "\n").replace("\r", "\n")
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
 def normalize(tweet, kind: str, handle: str) -> dict:
     media = _media(tweet)
-    text = " ".join((tweet.text or "").split())
+    text = clean_text(full_text(tweet))
     if media:
         # 有图时正文末尾通常是个指向图片的 t.co，展示层用不上
-        text = re.sub(r"\s*https://t\.co/\w+$", "", text)
+        text = re.sub(r"\n*https://t\.co/\w+$", "", text).strip()
     return {
         "id": str(tweet.id),
         "handle": handle,
@@ -125,7 +141,7 @@ async def fetch_context(client, tweet_id: str) -> str | None:
         parent = await client.get_tweet_by_id(tweet_id)
     except Exception:  # noqa: BLE001
         return None
-    text = " ".join(((getattr(parent, "text", "") or "")).split())
+    text = clean_text(full_text(parent))
     if not text:
         return None
-    return text[:280]
+    return text[:400]
