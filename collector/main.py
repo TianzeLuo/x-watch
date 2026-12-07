@@ -94,7 +94,7 @@ async def run() -> int:
         counts["new"] = len(fresh)
 
         for row in fresh:
-            verdict = grade_mod.grade(row["text"], row["kind"])
+            verdict = grade_mod.grade(row["text"], row["kind"], row.get("retweet", False))
             row.update(verdict)
             row["backfill"] = first_run
             row["name"] = profiles.get(row["handle"], {}).get("name", row["handle"])

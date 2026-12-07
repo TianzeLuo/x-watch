@@ -38,14 +38,14 @@ def _hits(text: str, words: list[str]) -> list[str]:
     return [w for w in words if w in text]
 
 
-def grade(text: str, kind: str = "tweet") -> dict:
+def grade(text: str, kind: str = "tweet", is_retweet: bool = False) -> dict:
     """返回 {priority: 0|1|2, tags: [...], reason: str}。"""
     raw = " ".join((text or "").split())
     low = raw.lower()
 
     if not raw:
         return {"priority": 2, "tags": [], "reason": "empty"}
-    if low.startswith("rt @"):
+    if is_retweet or low.startswith("rt @"):
         return {"priority": 2, "tags": ["retweet"], "reason": "retweet"}
 
     strong = _hits(low, P0_STRONG)

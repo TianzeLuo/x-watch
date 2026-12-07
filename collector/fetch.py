@@ -62,6 +62,14 @@ def _media(tweet) -> list[dict]:
     return out
 
 
+def _is_retweet(tweet) -> bool:
+    """转推的正文是原推内容（没有 "RT @" 前缀），只能靠这个字段判断。"""
+    try:
+        return tweet.retweeted_tweet is not None
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def full_text(tweet) -> str:
     """长推文（note tweet）在 tweet.text 里只有前 275 个字符，完整正文在 full_text。"""
     try:
@@ -88,6 +96,7 @@ def normalize(tweet, kind: str, handle: str) -> dict:
         "id": str(tweet.id),
         "handle": handle,
         "kind": kind,
+        "retweet": _is_retweet(tweet),
         "text": text,
         "media": media,
         "created_at": _iso(tweet.created_at),
