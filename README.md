@@ -19,12 +19,18 @@ Windows 计划任务（30 分钟）
         ├─ 去重（按 tweet id）
         ├─ 规则打分：P0 重置/故障/计费 · P1 功能/版本 · 丢弃闲聊
         ├─ 给回复补父推正文（"Done!" 单看没意义）
-        ├─ LLM 复核 + 中文摘要（可选，失败自动退回规则结果）
+        ├─ 存图片 / 视频封面（media 字段）
+        ├─ LLM 复核 + 中文摘要 + 抽取"重置事件"（可选，失败自动退回规则结果）
+        ├─ 折叠重置事件 → 每个产品当前状态（预告 / 已到点 / 已完成）
         ├─ 写 data/items.json + data/meta.json
         └─ git commit && push → GitHub Pages
 ```
 
 站点是纯静态的：`index.html` + `app.js` + `style.css`，没有框架、没有构建、没有 CDN，所有数据来自 `data/` 下两个 JSON。
+
+页面左侧是动态流（长文折叠可展开、图片直接显示），右侧是**重置状态面板**：
+Codex 和 Antigravity 各自显示「预告中（含倒计时）／已到点／已完成」。
+状态由推文里的事件折叠而来，不是某一条推文的快照。
 
 ## 安装（只做一次）
 
@@ -48,6 +54,31 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 
 **`.secrets/.env.local`**（可选）——一行 `OPENAI_API_KEY=sk-...`。没有它也能跑，只是没有中文摘要，判级退回规则水平。
 （也认 `.secrets/openai_key`，纯文本一行 key。）
+
+## 重置面板怎么判断的
+
+每条推文进 LLM 时，除了判级和摘要，还会抽一个 `reset` 事件：
+
+```json
+{"product": "codex", "phase": "announce", "at": "2026-12-03T00:00:00Z"}
+```
+
+- `product`：`codex` 或 `antigravity`，作者归属优先（`@thsottiaux` → Codex，`@_mohansolo` → Antigravity）。
+- `phase`：`announce`（预告将来）/ `done`（已完成）。
+- `at`：预告时间，换算成 UTC；相对时间以**推文发布时间**为基准解析（"tomorrow 4pm PST" 取的是发帖次日，不是今天）。
+
+然后按时间顺序折叠，后发生的覆盖先发生的：
+
+| 序列 | 显示 |
+| :-- | :-- |
+| 只有预告，时间在未来 | 预告中 + 倒计时（精确到小时） |
+| 预告时间已过，还没确认 | 已到点，等待确认 |
+| 出现"已完成" | 已完成，保留 24 小时后自动收起 |
+| 完成之后又预告下一次 | 回到预告中（新一轮） |
+| 预告时间过去 24 小时仍无确认 | 作废，避免一直挂着过期预告 |
+
+这些边界在浏览器里也按当前时间实时修正，不用等下一轮采集。规则在 `collector/reset.py`，测试在 `tests/test_reset.py`。
+没有 LLM 时用关键词兜底（`collector/grade.py` 的 `reset_hint`），能识别产品但推不出具体时间。
 
 ## 日常
 
@@ -99,7 +130,8 @@ enabled = false
 | 日志 `TooManyRequests` | 抓太频，被限流 | 不用管，下一轮会自己恢复；持续出现就降频 |
 | 页面一直没更新 | 计划任务没跑 | `schtasks /Query /TN x-watch`，看 Last Run Result |
 | 页面白屏，控制台报 CORS | 用 `file://` 直接打开 | 用 GitHub Pages，或本地 `python -m http.server` |
-| 每 30 分钟闪一下黑窗 | 任务还在用 `run.cmd` | 重跑 `scripts\setup.ps1` 改回 `pythonw.exe` |
+| 每 30 分钟闪一下黑窗 | 任务还在用 `run.cmd`，或 `git` 子进程没加 `CREATE_NO_WINDOW` | 重跑 `scripts\setup.ps1`；`publish.py` 已处理 |
+| 重置面板一直"无预告" | 最近 24 小时确实没有重置事件；或 LLM 没识别出来 | 看 `data/items.json` 里有没有 `reset` 字段 |
 
 ## 隐私与安全
 
@@ -115,7 +147,8 @@ index.html app.js style.css     站点
 data/items.json                过滤后的动态（公开）
 data/meta.json                  运行状态（公开）
 collector/fetch.py              twikit 封装：代理、重试、回复上下文
-collector/grade.py              规则打分（纯函数）
+collector/grade.py              规则打分 + 重置关键词兜底（纯函数）
+collector/reset.py              重置事件状态机（纯函数）
 collector/llm.py                LLM 复核 + 中文摘要 + 缓存 + 日限额
 collector/store.py              JSON 读写
 collector/publish.py            git commit/push
@@ -123,4 +156,5 @@ collector/main.py               一轮采集的编排
 scripts/run.cmd                 计划任务入口
 scripts/setup.ps1               一次性安装
 tests/test_grade.py             打分回归测试
+tests/test_reset.py             重置状态机测试（预告/到点/完成/过期/乱序）
 ```

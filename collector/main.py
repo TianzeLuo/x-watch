@@ -6,7 +6,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 from . import config as cfg_mod
-from . import fetch, grade as grade_mod, llm, publish, store
+from . import fetch, grade as grade_mod, llm, publish, reset as reset_mod, store
 
 HEARTBEAT_MINUTES = 60
 CONTEXT_BUDGET = 10
@@ -113,6 +113,14 @@ async def run() -> int:
         counts["llm_calls"] = stats["calls"]
         counts["llm_degraded"] = stats["degraded"]
         keep = [r for r in keep if r["priority"] < 2]
+
+        # LLM 没给重置信息时，用规则兜一层
+        for row in keep:
+            if not isinstance(row.get("reset"), dict):
+                hint = grade_mod.reset_hint(row["text"], row["handle"])
+                if hint:
+                    row["reset"] = hint
+
         counts["kept"] = len(keep)
 
         if keep:
@@ -141,6 +149,8 @@ async def run() -> int:
         "counts": counts,
         "total_items": len(items),
         "llm_enabled": cfg.llm_enabled,
+        "resets": reset_mod.fold(items),
+        "resets_last": reset_mod.last_done(items),
     }
 
     store.save_items(items, cfg.max_items)

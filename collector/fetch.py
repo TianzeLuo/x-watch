@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import re
 import warnings
 from datetime import datetime, timezone
 
@@ -39,12 +40,40 @@ def _iso(value: str | None) -> str | None:
         return None
 
 
+def _media(tweet) -> list[dict]:
+    """图片/视频封面。视频只存封面图，点开去 X 看。"""
+    out = []
+    try:
+        items = tweet.media or []
+    except Exception:  # noqa: BLE001 - 媒体解析失败不该毁掉整条推文
+        return out
+    for m in items[:4]:
+        url = getattr(m, "media_url", None)
+        if not url:
+            continue
+        out.append(
+            {
+                "url": url,
+                "type": getattr(m, "type", None),
+                "w": getattr(m, "width", None),
+                "h": getattr(m, "height", None),
+            }
+        )
+    return out
+
+
 def normalize(tweet, kind: str, handle: str) -> dict:
+    media = _media(tweet)
+    text = " ".join((tweet.text or "").split())
+    if media:
+        # 有图时正文末尾通常是个指向图片的 t.co，展示层用不上
+        text = re.sub(r"\s*https://t\.co/\w+$", "", text)
     return {
         "id": str(tweet.id),
         "handle": handle,
         "kind": kind,
-        "text": " ".join((tweet.text or "").split()),
+        "text": text,
+        "media": media,
         "created_at": _iso(tweet.created_at),
         "in_reply_to": str(tweet.in_reply_to) if getattr(tweet, "in_reply_to", None) else None,
         "url": f"https://x.com/{handle}/status/{tweet.id}",

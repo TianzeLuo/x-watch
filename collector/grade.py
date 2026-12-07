@@ -67,3 +67,26 @@ def grade(text: str, kind: str = "tweet") -> dict:
     if weak:
         return {"priority": 1, "tags": weak[:3], "reason": "rule:weak"}
     return {"priority": 2, "tags": [], "reason": "no-keyword"}
+
+
+# ---------- 重置事件的规则兜底 ----------
+# LLM 关掉或调用失败时，用这个粗略判断，至少不会让面板空着。
+from .reset import HANDLE_PRODUCT  # noqa: E402
+
+_RESET_WORDS = ("reset", "quota", "limits", "credits", "usage cap")
+_FUTURE_HINTS = ("tomorrow", "will reset", "we'll reset", "next week", "later today",
+                 "tonight", "coming soon", "this weekend", "on monday", "on friday")
+_DONE_HINTS = ("is done", "has been reset", "all done", "reset is online", "resetting",
+               "restored", "done for", "is back")
+
+
+def reset_hint(text: str, handle: str) -> dict | None:
+    low = (text or "").lower()
+    product = HANDLE_PRODUCT.get(handle)
+    if not product or not any(w in low for w in _RESET_WORDS):
+        return None
+    if any(w in low for w in _FUTURE_HINTS):
+        return {"product": product, "phase": "announce", "at": None}
+    if any(w in low for w in _DONE_HINTS):
+        return {"product": product, "phase": "done", "at": None}
+    return None

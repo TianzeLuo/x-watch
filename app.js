@@ -21,10 +21,29 @@
   function stamp(iso) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "";
+    const now = new Date();
+    const sameYear = d.getFullYear() === now.getFullYear();
     return d.toLocaleString("zh-CN", {
+      ...(sameYear ? {} : { year: "numeric" }),
       month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
     });
   }
+
+  function hoursUntil(iso) {
+    const ms = Date.parse(iso) - Date.now();
+    if (Number.isNaN(ms)) return null;
+    return ms / 3600000;
+  }
+
+  function humanHours(h) {
+    if (h === null) return "";
+    if (h <= 0) return "已到点";
+    if (h < 1) return "不到 1 小时";
+    if (h < 24) return `约 ${Math.round(h)} 小时`;
+    return `约 ${Math.round(h / 24)} 天`;
+  }
+
+  /* ---------- 顶部状态 ---------- */
 
   function renderStatus() {
     const el = $("#status");
@@ -58,6 +77,91 @@
     el.textContent = text;
     el.title = m.error || `上次采集：${stamp(m.last_run)}`;
   }
+
+  /* ---------- 重置面板 ---------- */
+
+  const PRODUCT_NAME = { codex: "Codex", antigravity: "Antigravity" };
+
+  // 服务端每 ≥1 小时才刷新一次 meta，这里按当前时间现场修正，
+  // 让"预告到点"和"完成满 24 小时"这两种边界不用等下一次采集。
+  function livePhase(st) {
+    if (!st) return "idle";
+    const age = (Date.now() - Date.parse(st.event_at || 0)) / 3600000;
+    if (st.phase === "done") return age > 24 ? "idle" : "done";
+    if (st.at) return Date.parse(st.at) <= Date.now() ? "due" : "announce";
+    return age > 24 ? "idle" : "announce";
+  }
+
+  function resetCard(product, st, last) {
+    const name = PRODUCT_NAME[product] || product;
+    if (!st || livePhase(st) === "idle") {
+      const hist = last && last.event_at
+        ? `上次重置：${stamp(last.event_at)} 完成`
+        : "最近没有重置动态";
+      return `
+        <div class="reset reset--idle">
+          <div class="reset__head"><span class="reset__name">${name}</span>
+            <span class="reset__chip">无预告</span></div>
+          <div class="reset__main">${hist}</div>
+        </div>`;
+    }
+
+    const view = livePhase(st);
+    const quote = (st.zh || st.text || "").slice(0, 80);
+    const link = st.url
+      ? `<a class="reset__link" href="${esc(st.url)}" target="_blank" rel="noopener noreferrer">原文 →</a>`
+      : "";
+
+    if (view === "done") {
+      const left = 24 - (Date.now() - Date.parse(st.event_at)) / 3600000;
+      return `
+        <div class="reset reset--done">
+          <div class="reset__head"><span class="reset__name">${name}</span>
+            <span class="reset__chip reset__chip--done">已完成</span></div>
+          <div class="reset__main">${stamp(st.event_at)} 重置完成</div>
+          <div class="reset__sub">${left > 0 ? `再过约 ${Math.round(left)} 小时收起` : "即将收起"}</div>
+          <div class="reset__quote">“${esc(quote)}”</div>
+          ${link}
+        </div>`;
+    }
+
+    if (view === "due") {
+      return `
+        <div class="reset reset--due">
+          <div class="reset__head"><span class="reset__name">${name}</span>
+            <span class="reset__chip reset__chip--due">已到点</span></div>
+          <div class="reset__main">预告时间已到，等待确认</div>
+          <div class="reset__sub">预告：${stamp(st.at)}</div>
+          <div class="reset__quote">“${esc(quote)}”</div>
+          ${link}
+        </div>`;
+    }
+
+    const left = st.at ? hoursUntil(st.at) : null;
+    const when = st.at
+      ? `${stamp(st.at)} · ${humanHours(left)}`
+      : "时间未定";
+    return `
+      <div class="reset reset--announce">
+        <div class="reset__head"><span class="reset__name">${name}</span>
+          <span class="reset__chip reset__chip--announce">预告中</span></div>
+        <div class="reset__main">${when}</div>
+        <div class="reset__quote">“${esc(quote)}”</div>
+        ${link}
+      </div>`;
+  }
+
+  function renderResets() {
+    const box = $("#resets");
+    if (!box) return;
+    const resets = (state.meta && state.meta.resets) || {};
+    const last = (state.meta && state.meta.resets_last) || {};
+    box.innerHTML = ["codex", "antigravity"]
+      .map((p) => resetCard(p, resets[p] || null, last[p] || null))
+      .join("");
+  }
+
+  /* ---------- 列表 ---------- */
 
   function renderAccounts() {
     const box = $("#accounts");
@@ -98,8 +202,22 @@
     const label = it.priority === 0 ? "P0" : "P1";
     const name = it.name || it.handle;
     const isReply = it.kind === "reply";
-    const tags = (it.tags || []).slice(0, 4).map((t) => `<span class="tag">#${esc(t)}</span>`).join(" ");
-    const long = (it.text || "").length > 240;
+    const tags = (it.tags || []).slice(0, 4)
+      .map((t) => `<span class="tag">#${esc(String(t).trim().replace(/\s+/g, "-"))}</span>`)
+      .join(" ");
+
+    const mediaList = Array.isArray(it.media) ? it.media.slice(0, 4) : [];
+    const media = mediaList.length
+      ? `<div class="media">${mediaList
+          .map(
+            (m) => `<a class="media__item" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">
+              <img src="${esc(m.url)}" loading="lazy" alt="" onerror="this.closest('.media__item').remove()"></a>`
+          )
+          .join("")}</div>`
+      : "";
+
+    const long = (it.text || "").length > 220;
+    const textId = `t-${esc(it.id)}`;
 
     return `
       <article class="card ${prioClass}">
@@ -112,8 +230,10 @@
           <span class="time" title="${esc(stamp(it.created_at))}">${rel(it.created_at)}</span>
         </div>
         ${it.zh ? `<p class="zh">${esc(it.zh)}</p>` : ""}
-        <p class="text${long ? " clamped" : ""}">${esc(it.text)}</p>
+        <p class="text${long ? " clamped" : ""}" id="${textId}">${esc(it.text)}</p>
+        ${long ? `<button class="more" data-target="${textId}">展开全文</button>` : ""}
         ${it.context ? `<blockquote class="quote">↳ ${esc(it.context)}</blockquote>` : ""}
+        ${media}
         <div class="card__foot">
           ${tags}
           <a class="link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">在 X 上看 →</a>
@@ -169,8 +289,9 @@
       ]);
       state.meta = meta;
       state.items = Array.isArray(items) ? items : [];
-      document.title = (meta.title || "x-watch");
+      document.title = meta.title || "x-watch";
       renderStatus();
+      renderResets();
       renderAccounts();
       renderList();
       renderStats();
@@ -188,6 +309,15 @@
     });
   });
 
+  $("#list").addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".more");
+    if (!btn) return;
+    const p = document.getElementById(btn.dataset.target);
+    if (!p) return;
+    const clamped = p.classList.toggle("clamped");
+    btn.textContent = clamped ? "展开全文" : "收起";
+  });
+
   const q = $("#q");
   let timer;
   q.addEventListener("input", () => {
@@ -200,6 +330,7 @@
 
   setInterval(() => {
     renderStatus();
+    renderResets();
     if (state.items.length) renderList();
   }, 60000);
 

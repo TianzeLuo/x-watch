@@ -13,17 +13,28 @@
   <div id="status" class="status status--unknown">读取中…</div>
 </header>
 
-<nav class="filters">
-  <div class="seg" id="prio">
-    <button class="chip is-active" data-priority="all">全部</button>
-    <button class="chip" data-priority="0">P0 重点</button>
-    <button class="chip" data-priority="1">P1 更新</button>
-  </div>
-  <div class="accounts" id="accounts"></div>
-  <input id="q" class="search" type="search" placeholder="搜索正文 / 摘要…" autocomplete="off">
-</nav>
+<div class="layout">
+  <main class="feed">
+    <nav class="filters">
+      <div class="seg" id="prio">
+        <button class="chip is-active" data-priority="all">全部</button>
+        <button class="chip" data-priority="0">P0 重点</button>
+        <button class="chip" data-priority="1">P1 更新</button>
+      </div>
+      <div class="accounts" id="accounts"></div>
+      <input id="q" class="search" type="search" placeholder="搜索正文 / 摘要…" autocomplete="off">
+    </nav>
+    <div id="list" class="list" aria-live="polite"></div>
+  </main>
 
-<main id="list" class="list" aria-live="polite"></main>
+  <aside class="rail">
+    <section class="panel">
+      <h2 class="panel__title">重置状态</h2>
+      <div id="resets" class="resets"></div>
+      <p class="panel__note">由 LLM 从推文里识别；时间按你本地时区显示。</p>
+    </section>
+  </aside>
+</div>
 
 <footer class="foot">
   <span id="stats"></span>

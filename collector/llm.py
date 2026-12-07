@@ -8,30 +8,43 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 
 import httpx
 
 from . import config as cfg_mod
 
-PROMPT_VERSION = 1
+PROMPT_VERSION = 3
 
 SYSTEM = """你是给一位订阅了 Codex 和 Antigravity 的工程师做信息过滤的助手。
-给你一条 X 上的帖子（如果是回复，会附带被回复的原文），作者是这两个产品的负责人。
-判断它对订阅者的价值，输出严格 JSON：
-{"priority": 0|1|2, "zh": "一句话中文摘要", "tags": ["英文关键词"]}
+给你一条 X 上的帖子（回复会附带被回复的原文），作者是这两个产品的负责人。
+输入里的 posted_at 是这条推文的发布时间，now 是当前时间。**解析 tomorrow / tonight / EOD 这类相对时间时，基准是 posted_at，不是 now。**
+请输出严格 JSON：
 
-priority 定义：
+{"priority": 0|1|2, "zh": "一句话中文摘要", "tags": ["英文关键词"], "reset": null | {"product": "codex"|"antigravity", "phase": "announce"|"done", "at": "ISO8601 UTC"|null}}
+
+priority：
 0 = 额度/限流重置、服务故障与修复、计费或套餐变动、重要发布 —— 立刻想看
 1 = 新功能、版本更新、路线图、使用技巧 —— 稍后想看
 2 = 闲聊、客套、玩笑、无实质内容的社交回复 —— 丢弃
 
+reset：只有当作者明确谈到**额度 / 配额 / 用量上限的重置、清零、追加、发放**时才填，否则必须是 null。
+单独出现 "limit"、"capacity"、"rate" 这类词但不是在讲额度事件，不算。
+- product：讲 OpenAI 的 Codex / ChatGPT 额度 → "codex"；讲 Google Antigravity 里的 Gemini 额度 → "antigravity"。
+  作者归属优先：@thsottiaux 是 OpenAI（Codex），@_mohansolo 是 Google（Antigravity）；
+  正文没有明确指向另一个产品时，直接按作者归属判定。
+- phase："announce" = 预告将来发生（tomorrow / will reset / around 4pm / later today 这类未来时）；
+         "done" = 已经发生或正在发生（is done / has been reset / resetting now / all done / reset is online）。
+- at：帖子里给了具体时间或可推算时间时，换算成 **UTC** 的 ISO8601（精确到小时，如 "2026-12-08T00:00:00Z"）。
+      先按 posted_at 推出日期，再换算成 UTC；推算不出来就给 null。
+      没有时间点的完成通知（例如 "Banked reset is online"）：phase=done，at=null。
+
 规则：
 - 只输出 JSON，不要代码块，不要解释。
 - zh 不超过 40 个汉字，说清「发生了什么、对我有什么影响」。
-- 拿不准时给 1，不要给 2。
+- 如果一条推文既宣布"刚刚完成了一次重置"，又说"明天再重置一次"，phase 取 announce（未来那次更有用）。
+- 拿不准时 priority 给 1，reset 给 null。
 """
-
 
 def _paths():
     return cfg_mod.STATE / "llm_cache.json", cfg_mod.STATE / "llm_usage.json"
@@ -83,15 +96,31 @@ def _parse_json(content: str) -> dict | None:
         return None
     if pri not in (0, 1, 2):
         return None
+    reset = data.get("reset")
+    if not (isinstance(reset, dict)
+            and reset.get("product") in ("codex", "antigravity")
+            and reset.get("phase") in ("announce", "done")):
+        reset = None
+    else:
+        at = reset.get("at")
+        reset = {
+            "product": reset["product"],
+            "phase": reset["phase"],
+            "at": at if isinstance(at, str) and at[:4].isdigit() else None,
+        }
+
     return {
         "priority": pri,
         "zh": str(data.get("zh") or "").strip()[:120],
         "tags": [str(t)[:24] for t in (data.get("tags") or [])][:4],
+        "reset": reset,
     }
 
 
 def _call(client: httpx.Client, cfg, item: dict) -> dict | None:
     payload = {
+        "now": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+        "posted_at": item.get("created_at"),
         "handle": item["handle"],
         "kind": "reply" if item.get("kind") == "reply" else "post",
         "text": item["text"],
@@ -154,6 +183,8 @@ def refine(items: list[dict], cfg) -> dict:
                 stats["calls"] += 1
 
             item["priority"] = verdict["priority"]
+            if verdict.get("reset"):
+                item["reset"] = verdict["reset"]
             if verdict.get("zh"):
                 item["zh"] = verdict["zh"]
             if verdict.get("tags"):
