@@ -27,10 +27,19 @@ if (-not (Test-Path ".secrets\openai_key")) {
     Write-Host "!! 还缺 .secrets\openai_key，LLM 会禁用（站点没有中文摘要）" -ForegroundColor Yellow
 }
 
-Write-Host "==> 注册计划任务 x-watch（每 30 分钟）"
-$runCmd = Join-Path $root "scripts\run.cmd"
-schtasks /Create /TN "x-watch" /SC MINUTE /MO 30 /TR "`"$runCmd`"" /F | Out-Null
-schtasks /Query /TN "x-watch" /FO LIST | Select-String "TaskName|Next Run|Status"
+Write-Host "==> 注册计划任务 x-watch（每 30 分钟，无窗口）"
+# 用 pythonw.exe 直接跑，全程不弹控制台窗口
+$pythonw = Join-Path $root ".venv\Scripts\pythonw.exe"
+$launcher = Join-Path $root "scripts\run_silent.py"
+$taskAction = New-ScheduledTaskAction -Execute $pythonw -Argument "`"$launcher`"" -WorkingDirectory $root
+$taskTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) `
+    -RepetitionInterval (New-TimeSpan -Minutes 30) `
+    -RepetitionDuration (New-TimeSpan -Days 3650)
+$taskSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew `
+    -ExecutionTimeLimit (New-TimeSpan -Minutes 20)
+Register-ScheduledTask -TaskName "x-watch" -Action $taskAction -Trigger $taskTrigger `
+    -Settings $taskSettings -Description "x-watch: monitor X accounts" -Force | Out-Null
+Get-ScheduledTask -TaskName "x-watch" | Select-Object TaskName, State | Format-List
 
 Write-Host ""
 Write-Host "==> 先手动跑一轮看看：" -ForegroundColor Cyan

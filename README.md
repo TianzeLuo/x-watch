@@ -51,8 +51,8 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 
 ## 日常
 
-- 什么都不用做。计划任务每 30 分钟跑一轮，有新内容就推一次。
-- 手动跑一轮：`.venv\Scripts\python.exe -m collector.main`
+- 什么都不用做。计划任务每 30 分钟跑一轮，有新内容就推一次，**全程不弹窗口**（用 `pythonw.exe` 跑）。
+- 手动跑一轮（有控制台，能看报错）：`scripts\run.cmd`
 - 看日志：`logs/run.log`
 - 页头状态条：绿=正常，黄=超 3 小时没更新/部分账号失败，**红=cookie 失效或上次运行失败**。
 
@@ -99,6 +99,7 @@ enabled = false
 | 日志 `TooManyRequests` | 抓太频，被限流 | 不用管，下一轮会自己恢复；持续出现就降频 |
 | 页面一直没更新 | 计划任务没跑 | `schtasks /Query /TN x-watch`，看 Last Run Result |
 | 页面白屏，控制台报 CORS | 用 `file://` 直接打开 | 用 GitHub Pages，或本地 `python -m http.server` |
+| 每 30 分钟闪一下黑窗 | 任务还在用 `run.cmd` | 重跑 `scripts\setup.ps1` 改回 `pythonw.exe` |
 
 ## 隐私与安全
 
