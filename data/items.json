@@ -3,33 +3,42 @@
   "id": "2129671417801441444",
   "handle": "_mohansolo",
   "kind": "tweet",
-  "text": "Small but highly requested feature - you can now go to settings and enable visualizing context window usage and quota in Antigravity! Larger context window doesn't mean better quality and can purely increase quota usage but we wanted to increase transparency in the app. https://t.co/iyu065RceY",
+  "text": "Small but highly requested feature - you can now go to settings and enable visualizing context window usage and quota in Antigravity! Larger context window doesn't mean better quality and can purely increase quota usage but we wanted to increase transparency in the app.",
+  "media": [
+   {
+    "url": "https://pbs.twimg.com/media/HY4c1-ubsAEaFMk.jpg",
+    "type": "photo",
+    "w": 1504,
+    "h": 666
+   }
+  ],
   "created_at": "2026-12-06T20:16:48+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2129671417801441444",
-  "likes": 3423,
-  "replies": 344,
+  "likes": 3696,
+  "replies": 371,
   "priority": 1,
   "tags": [
    "Antigravity",
    "context window",
    "quota",
-   "feature"
+   "usage"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 设置新增上下文窗口与额度用量可视化，方便监控消耗。"
+  "zh": "Antigravity 新增上下文窗口用量与配额可视化，方便查看使用情况。"
  },
  {
   "id": "2129389588741542077",
   "handle": "_mohansolo",
   "kind": "reply",
   "text": "@SemiAnalysis_ Numbers here are too low, average cache hit rate on AGY was closer to 86% on launch. Lots of work happening so we improve cache hit rate across the board on API, not just AGY.",
+  "media": [],
   "created_at": "2026-12-06T01:36:54+00:00",
   "in_reply_to": "2129380384475349205",
   "url": "https://x.com/_mohansolo/status/2129389588741542077",
-  "likes": 436,
+  "likes": 441,
   "replies": 21,
   "priority": 1,
   "tags": [
@@ -41,39 +50,52 @@
   "backfill": true,
   "name": "Varun Mohan",
   "context": "Google fixed Gemini 4 Neon's caching in Antigravity. In launch week, cache misses were about 80% of what Neon cost to run. Now they're about 40%. (1/4)🧵 https://t.co/OxZJyFbmk8",
-  "zh": "负责人称 Antigravity 上线时缓存命中率约86%，并在提升全平台 API 缓存效率。"
+  "zh": "他称 Antigravity 上线时缓存命中率约 86%，团队仍在提升 API 缓存表现。"
  },
  {
   "id": "2129336314948681895",
   "handle": "_mohansolo",
   "kind": "tweet",
   "text": "Antigravity is growing quickly, just hit 5 million weekly active users 🚀 Resetting Gemini quota for everyone! Once again, thank you all for being users and keep the feedback coming, lots more to come!",
+  "media": [],
   "created_at": "2026-12-05T22:05:13+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2129336314948681895",
-  "likes": 24970,
-  "replies": 2615,
+  "likes": 25349,
+  "replies": 2653,
   "priority": 0,
   "tags": [
    "Antigravity",
    "Gemini",
-   "quota reset",
-   "users"
+   "quota reset"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 周活达 500 万，所有用户的 Gemini 额度已重置。"
+  "reset": {
+   "product": "antigravity",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Antigravity 正为所有人重置 Gemini 配额，可继续使用额度。"
  },
  {
   "id": "2129020812846125450",
   "handle": "_mohansolo",
   "kind": "tweet",
-  "text": "Large Antigravity release for the weekend. We’ve closed the gap between local agents and remote agents. Remote agents now have browser use, scheduled actions, /swarm, and much more! Go build something awesome this weekend with remote agents 🚀 https://t.co/U8uxrCI4VH",
+  "text": "Large Antigravity release for the weekend. We’ve closed the gap between local agents and remote agents. Remote agents now have browser use, scheduled actions, /swarm, and much more! Go build something awesome this weekend with remote agents 🚀",
+  "media": [
+   {
+    "url": "https://pbs.twimg.com/media/HYvNJNnW4AIv85a.jpg",
+    "type": "photo",
+    "w": 1600,
+    "h": 840
+   }
+  ],
   "created_at": "2026-12-05T01:11:31+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2129020812846125450",
-  "likes": 3782,
+  "likes": 3787,
   "replies": 690,
   "priority": 0,
   "tags": [
@@ -85,206 +107,221 @@
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 远程智能体新增浏览器操作、定时任务和 /swarm，可执行更多本地代理任务。"
+  "zh": "Antigravity 远程代理新增浏览器操作、定时任务和 /swarm 等功能。"
  },
  {
   "id": "2128636020346483147",
   "handle": "_mohansolo",
   "kind": "tweet",
   "text": "Very nice quality of life improvement for Antigravity! We won’t make settings so complicated that this is the only way to use it though 🙂 Lots more to come tomorrow 👀",
+  "media": [],
   "created_at": "2026-12-03T23:42:30+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2128636020346483147",
-  "likes": 2117,
+  "likes": 2118,
   "replies": 487,
   "priority": 1,
   "tags": [
    "Antigravity",
-   "quality-of-life",
-   "updates"
+   "quality of life",
+   "upcoming"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 推出体验优化，更多更新将于明日公布。"
- },
- {
-  "id": "2128395632465576043",
-  "handle": "thsottiaux",
-  "kind": "tweet",
-  "text": "My dot just confirmed that the reset is done",
-  "created_at": "2026-12-03T07:47:17+00:00",
-  "in_reply_to": null,
-  "url": "https://x.com/thsottiaux/status/2128395632465576043",
-  "likes": 11532,
-  "replies": 2159,
-  "priority": 0,
-  "tags": [
-   "reset",
-   "quota"
-  ],
-  "reason": "llm",
-  "backfill": true,
-  "name": "Tibo",
-  "zh": "额度重置已完成，订阅者可继续使用。"
+  "zh": "Antigravity 已有一项体验优化，明天还将公布更多内容。"
  },
  {
   "id": "2128180097371021400",
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "Dear EU, you now have dots. Dear plus users, you now have dots too (and included in the plan!). Give it something hard to do (or not!).",
+  "media": [],
   "created_at": "2026-12-02T17:30:49+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2128180097371021400",
-  "likes": 8186,
-  "replies": 1288,
-  "priority": 0,
+  "likes": 8189,
+  "replies": 1289,
+  "priority": 1,
   "tags": [
    "Dots",
-   "EU",
-   "Plus"
+   "Plus",
+   "EU"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "Dots 已向欧盟及 Plus 用户开放，并纳入套餐，可直接使用。"
+  "zh": "欧盟用户和Plus用户现可使用Dots，且已包含在Plus套餐中。"
  },
  {
   "id": "2127987172976529572",
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "Took a while longer to propagate, but all done. Tomorrow, we reset again. Will just say that it will by by EOD and not a specific time to give a little more flexibility.",
+  "media": [],
   "created_at": "2026-12-02T04:44:12+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2127987172976529572",
-  "likes": 9170,
-  "replies": 2172,
+  "likes": 9166,
+  "replies": 2174,
   "priority": 0,
   "tags": [
-   "quota reset",
-   "timing"
+   "quota",
+   "reset"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "本轮额度重置已完成；明天也会重置，时间改为当天结束前不固定时刻。"
+  "reset": {
+   "product": "antigravity",
+   "phase": "announce",
+   "at": null
+  },
+  "zh": "额度延迟传播后已完成；明天将再次重置，恢复可用额度。"
  },
  {
   "id": "2127648858826223888",
   "handle": "_mohansolo",
   "kind": "tweet",
   "text": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon are leaving AGY. This allows us to simplify the options we provide in the model selector and consolidate capacity around the models you love like Neon. Keep swarming with Neon 🐝",
+  "media": [],
   "created_at": "2026-12-01T06:19:52+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2127648858826223888",
-  "likes": 16676,
-  "replies": 2078,
+  "likes": 16674,
+  "replies": 2079,
   "priority": 0,
   "tags": [
-   "quota reset",
-   "model availability",
-   "Antigravity"
+   "Antigravity",
+   "Gemini quota reset",
+   "model changes",
+   "Neon"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 为全体用户重置 Gemini 配额，并下架部分模型、集中 Neon 容量。"
+  "reset": {
+   "product": "antigravity",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "AGY 正在为所有用户重置 Gemini 额度，部分模型将下架并集中资源到 Neon。"
  },
  {
   "id": "2127647342405054646",
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "Global reset tomorrow around 4pm PST. We're so back",
+  "media": [],
   "created_at": "2026-12-01T06:13:50+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2127647342405054646",
-  "likes": 19145,
+  "likes": 19143,
   "replies": 5452,
   "priority": 0,
   "tags": [
-   "global reset",
-   "quota",
-   "rate limits"
+   "Antigravity",
+   "quota reset"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "明天下午4点左右（太平洋时间）将全局重置，额度或限流状态会恢复。"
+  "reset": {
+   "product": "antigravity",
+   "phase": "announce",
+   "at": "2026-12-09T00:00:00Z"
+  },
+  "zh": "Antigravity 全球额度将于明天重置，届时额度恢复。"
  },
  {
   "id": "2127598572006744189",
   "handle": "_mohansolo",
   "kind": "tweet",
   "text": "Hey all, we heard your feedback that our previous Antigravity Terms of Service caused some confusion, so we’ve updated them to be more clear about what’s acceptable use, including allowing developers to call the AGY harness from other harnesses. More importantly, we’re being",
+  "media": [],
   "created_at": "2026-12-01T03:00:03+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2127598572006744189",
-  "likes": 17068,
-  "replies": 1645,
+  "likes": 17064,
+  "replies": 1644,
   "priority": 1,
   "tags": [
    "Antigravity",
    "Terms of Service",
-   "AGY Harness",
-   "acceptable use"
+   "AGY harness"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 更新服务条款，明确允许从其他 Harness 调用 AGY Harness。"
+  "zh": "Antigravity 更新服务条款，允许开发者从其他 harness 调用 AGY。"
  },
  {
   "id": "2126383370091556884",
   "handle": "_mohansolo",
   "kind": "tweet",
-  "text": "New Antigravity release the day after Thanksgiving with many improvements! We’ve further reduced unnecessary approvals in Auto mode by 15% and closed the loop for developers with native GitHub integrations. The shipping doesn’t stop 🚀 https://t.co/Bn8PirNzP6",
+  "text": "New Antigravity release the day after Thanksgiving with many improvements! We’ve further reduced unnecessary approvals in Auto mode by 15% and closed the loop for developers with native GitHub integrations. The shipping doesn’t stop 🚀",
+  "media": [
+   {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2126095704368074752/img/PHp5edfi7A51W5cT.jpg",
+    "type": "video",
+    "w": 1920,
+    "h": 1080
+   }
+  ],
   "created_at": "2026-11-27T18:31:16+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2126383370091556884",
-  "likes": 5509,
+  "likes": 5507,
   "replies": 766,
-  "priority": 0,
+  "priority": 1,
   "tags": [
    "Antigravity",
-   "release",
    "Auto mode",
    "GitHub integration"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 发布新版本：Auto 模式误审批减少15%，并新增原生 GitHub 集成。"
+  "zh": "Antigravity 发布更新，Auto 模式审批减少 15% 并加入原生 GitHub 集成。"
  },
  {
   "id": "2125853628250599730",
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "Banked reset is online",
+  "media": [],
   "created_at": "2026-11-26T07:26:16+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2125853628250599730",
-  "likes": 9147,
+  "likes": 9145,
   "replies": 2258,
   "priority": 0,
   "tags": [
+   "Codex",
    "banked reset",
-   "usage limits"
+   "usage quota"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "额度结转重置已上线，订阅者可使用累积额度重置。"
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Codex 的额度重置已上线，相关用量额度现可重置。"
  },
  {
   "id": "2125851902009311306",
   "handle": "_mohansolo",
   "kind": "tweet",
   "text": "Resetting Gemini quota for all Antigravity users for Thanksgiving! We’re very thankful for all of our users ❤️ We’re growing very quickly and are working tirelessly to make sure you all have a great experience!",
+  "media": [],
   "created_at": "2026-11-26T07:19:24+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2125851902009311306",
-  "likes": 23576,
-  "replies": 2244,
+  "likes": 23575,
+  "replies": 2243,
   "priority": 0,
   "tags": [
    "Antigravity",
@@ -294,40 +331,47 @@
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "感恩节为所有 Antigravity 用户重置 Gemini 配额，可立即恢复使用额度。"
+  "reset": {
+   "product": "antigravity",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Antigravity 正在为所有用户重置 Gemini 额度，额度已追加。"
  },
  {
   "id": "2125784147889393806",
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "We made a billing mistake at launch of GPT-6.2 that incorrectly discounted GPT-6.2 Astra and Sol usage for most users. We’ve fixed this now, so the same work will use more of your plan’s usage allowance. Comparing to last week, you will reach your limits 40% faster on GPT-6.2",
+  "media": [],
   "created_at": "2026-11-26T02:50:10+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2125784147889393806",
-  "likes": 19839,
+  "likes": 19835,
   "replies": 6550,
   "priority": 0,
   "tags": [
+   "GPT-6.2",
    "billing",
-   "usage limits",
-   "GPT-6.2"
+   "usage allowance"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "GPT-6.2计费错误已修复，同等使用将多扣额度，限额约提前40%耗尽。"
+  "zh": "GPT-6.2 折扣计费错误已修复，同样工作将多耗额度、比上周快40%触顶。"
  },
  {
   "id": "2125641696377712968",
   "handle": "_mohansolo",
   "kind": "tweet",
   "text": "We've increased the cache hit rate for Neon in Antigravity again by another 4.5%. This means you can complete 28% more tasks within quota. In the last 5 days, we've effectively increased Neon usage on the subscription by close to 75% through caching and harness improvements!",
+  "media": [],
   "created_at": "2026-11-25T17:24:07+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2125641696377712968",
-  "likes": 17246,
-  "replies": 1088,
-  "priority": 0,
+  "likes": 17243,
+  "replies": 1086,
+  "priority": 1,
   "tags": [
    "Antigravity",
    "Neon",
@@ -337,24 +381,25 @@
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity Neon缓存命中率再增4.5%，订阅额度可多完成28%任务。"
+  "zh": "Antigravity 的 Neon 缓存命中率再提升4.5%，订阅额度内可完成任务增加28%。"
  },
  {
   "id": "2125337132021780867",
   "handle": "_mohansolo",
   "kind": "tweet",
   "text": "We've optimized the AGY harness even more in the new release. On Neon, it now consumes 12% less quota per task and finishes tasks 17% faster! We are relentlessly making Antigravity better, cheaper, and faster for our users. More to come today 👀",
+  "media": [],
   "created_at": "2026-11-24T21:13:53+00:00",
   "in_reply_to": null,
   "url": "https://x.com/_mohansolo/status/2125337132021780867",
-  "likes": 7901,
-  "replies": 651,
-  "priority": 0,
+  "likes": 7900,
+  "replies": 650,
+  "priority": 1,
   "tags": [
    "Antigravity",
-   "quota",
-   "performance",
-   "release"
+   "release",
+   "quota optimization",
+   "performance"
   ],
   "reason": "llm",
   "backfill": true,
@@ -366,50 +411,57 @@
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "To all the ChatGPT Business teams out there. We have two small things for you, a banked reset and fast mode at no extra charge through Dec 31. Have fun!",
+  "media": [],
   "created_at": "2026-11-24T18:43:21+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2125299248782778588",
-  "likes": 6871,
+  "likes": 6869,
   "replies": 1516,
   "priority": 0,
   "tags": [
    "ChatGPT Business",
+   "Codex",
    "banked reset",
-   "fast mode",
-   "promotion"
+   "fast mode"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "Business 用户可获一次额度重置及免费快速模式，优惠至 12 月 31 日。"
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "ChatGPT Business 获得一次额度重置，快速模式免费开放至12月31日。"
  },
  {
   "id": "2125284868414394550",
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "Hi. We’re beginning to roll out the combined Chat and Work experience to a small group of Pro users to learn from feedback before we roll out more broadly. Let us know what you think and where we can improve!",
+  "media": [],
   "created_at": "2026-11-24T17:46:13+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2125284868414394550",
   "likes": 7789,
-  "replies": 3609,
+  "replies": 3608,
   "priority": 1,
   "tags": [
    "Chat",
    "Work",
-   "Pro",
-   "rollout"
+   "Pro"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "Pro用户开始小范围试用合并后的Chat与Work体验，后续将逐步扩大。"
+  "zh": "Chat 与 Work 综合体验开始向少量 Pro 用户开放测试，后续将扩大范围。"
  },
  {
   "id": "2124998553856844186",
   "handle": "thsottiaux",
   "kind": "tweet",
   "text": "You should feel a significant jump in quality of answers on ChatGPT once rolled out to you. Together with all the investments we are making across simplifying the app, making it faster and merging chat &amp; work, it's going to be quite the improvement in day to day experience by",
+  "media": [],
   "created_at": "2026-11-23T22:48:30+00:00",
   "in_reply_to": null,
   "url": "https://x.com/thsottiaux/status/2124998553856844186",
@@ -418,12 +470,12 @@
   "priority": 1,
   "tags": [
    "ChatGPT",
-   "quality",
+   "answer quality",
    "app experience"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "ChatGPT答案质量将明显提升，并持续优化速度与聊天、工作的整合体验。"
+  "zh": "ChatGPT 答案质量及应用体验将显著提升，更新推出后日常使用会更好。"
  }
 ]
