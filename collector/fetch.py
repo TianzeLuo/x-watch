@@ -1,0 +1,102 @@
+"""采集层：用 twikit(twifork) + 小号 cookie 拉「原创 + 回复」。
+
+两个已踩过的坑，别动：
+1. httpx 解析 no_proxy 里的 "<local>" / "[::1]" 会抛 Invalid port，必须先清洗。
+2. twikit 里父推 id 字段叫 tweet.in_reply_to，不是 in_reply_to_status_id。
+"""
+from __future__ import annotations
+
+import asyncio
+import os
+import warnings
+from datetime import datetime, timezone
+
+warnings.filterwarnings("ignore")
+
+
+def sanitize_proxy_env() -> None:
+    os.environ["no_proxy"] = "localhost,127.0.0.1"
+    os.environ["NO_PROXY"] = "localhost,127.0.0.1"
+
+
+async def make_client(cfg):
+    sanitize_proxy_env()
+    from twikit import Client
+
+    client = Client("en-US", proxy=cfg.proxy, impersonate="chrome124")
+    client.set_cookies(cfg.cookies)
+    return client
+
+
+def _iso(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        return datetime.strptime(value, "%a %b %d %H:%M:%S %z %Y").astimezone(
+            timezone.utc
+        ).isoformat()
+    except ValueError:
+        return None
+
+
+def normalize(tweet, kind: str, handle: str) -> dict:
+    return {
+        "id": str(tweet.id),
+        "handle": handle,
+        "kind": kind,
+        "text": " ".join((tweet.text or "").split()),
+        "created_at": _iso(tweet.created_at),
+        "in_reply_to": str(tweet.in_reply_to) if getattr(tweet, "in_reply_to", None) else None,
+        "url": f"https://x.com/{handle}/status/{tweet.id}",
+        "likes": getattr(tweet, "favorite_count", None),
+        "replies": getattr(tweet, "reply_count", None),
+    }
+
+
+async def _with_retry(coro_factory, retries: int):
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            return await coro_factory()
+        except Exception as exc:  # noqa: BLE001 - 统一在调用方分类
+            name = type(exc).__name__
+            if "TooManyRequests" in name or "Unauthorized" in name or "Forbidden" in name:
+                raise
+            last = exc
+            if attempt < retries:
+                await asyncio.sleep(2 ** attempt)
+    raise last  # type: ignore[misc]
+
+
+async def fetch_account(client, handle: str, limit: int, retries: int) -> tuple[dict, list[dict]]:
+    user = await _with_retry(lambda: client.get_user_by_screen_name(handle), retries)
+    rows: list[dict] = []
+    for kind, tab in (("tweet", "Tweets"), ("reply", "Replies")):
+        try:
+            items = await _with_retry(
+                lambda tab=tab: client.get_user_tweets(user.id, tab, count=limit), retries
+            )
+        except Exception as exc:  # 单个时间线失败不影响另一个
+            if type(exc).__name__ in {"TooManyRequests", "Unauthorized"}:
+                raise
+            items = []
+        for tw in items:
+            rows.append(normalize(tw, kind, handle))
+    profile = {
+        "id": str(user.id),
+        "name": getattr(user, "name", handle),
+        "followers": getattr(user, "followers_count", None),
+    }
+    return profile, rows
+
+
+async def fetch_context(client, tweet_id: str) -> str | None:
+    """取父推正文，给 'Done!' 这类回复补上下文。失败就算了。"""
+    try:
+        parent = await client.get_tweet_by_id(tweet_id)
+    except Exception:  # noqa: BLE001
+        return None
+    text = " ".join(((getattr(parent, "text", "") or "")).split())
+    if not text:
+        return None
+    return text[:280]

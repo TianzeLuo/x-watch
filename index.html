@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>x-watch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>x-watch</h1>
+  <div id="status" class="status status--unknown">读取中…</div>
+</header>
+
+<nav class="filters">
+  <div class="seg" id="prio">
+    <button class="chip is-active" data-priority="all">全部</button>
+    <button class="chip" data-priority="0">P0 重点</button>
+    <button class="chip" data-priority="1">P1 更新</button>
+  </div>
+  <div class="accounts" id="accounts"></div>
+  <input id="q" class="search" type="search" placeholder="搜索正文 / 摘要…" autocomplete="off">
+</nav>
+
+<main id="list" class="list" aria-live="polite"></main>
+
+<footer class="foot">
+  <span id="stats"></span>
+  <span class="muted">数据来自 X 公开时间线 · 由本机定时采集</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.venv/
+.secrets/
+.state/
+logs/
+__pycache__/
+*.pyc
+.x-cookies.json
+.DS_Store

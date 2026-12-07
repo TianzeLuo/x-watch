@@ -1,0 +1,28 @@
+# x-watch 配置
+# 改完不用重启任何服务，下一轮采集（30 分钟内）自动生效。
+
+[accounts]
+# 要盯的账号。加人/删人只改这一行。
+handles = ["thsottiaux", "_mohansolo"]
+
+[fetch]
+# 本机直连 x.com 不通，必须走代理。
+proxy = "http://127.0.0.1:7897"
+# 每个账号每个时间线（Tweets / Replies）各拉多少条
+per_account_limit = 20
+max_retries = 2
+request_timeout = 45
+
+[site]
+title = "x-watch"
+# 站点最多保留多少条动态
+max_items = 400
+
+[llm]
+# 关掉也能跑，只是没有中文摘要、精确度退回规则水平。
+enabled = true
+base_url = "https://api.openai.com/v1"
+model = "gpt-6-luna"
+# 每天最多调多少次，兜底用；超了就本轮退回规则结果
+daily_call_cap = 60
+timeout = 45

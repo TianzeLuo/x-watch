@@ -1,0 +1,180 @@
+"""一轮采集的编排：fetch → 去重 → 打分 → 补上下文 → LLM → 落盘 → 发布。"""
+from __future__ import annotations
+
+import asyncio
+import sys
+from datetime import datetime, timedelta, timezone
+
+from . import config as cfg_mod
+from . import fetch, grade as grade_mod, llm, publish, store
+
+HEARTBEAT_MINUTES = 60
+CONTEXT_BUDGET = 10
+SEEN_CAP = 3000
+
+
+def _classify(exc: BaseException) -> tuple[str, str]:
+    name = type(exc).__name__
+    msg = f"{name}: {exc}"[:300]
+    if name in {"Unauthorized", "Forbidden"} or "auth" in str(exc).lower():
+        return "auth", msg
+    if name == "TooManyRequests":
+        return "ratelimit", msg
+    if "Timeout" in name or "Connect" in name or "Proxy" in name:
+        return "network", msg
+    return "error", msg
+
+
+def _age_minutes(iso: str | None) -> float:
+    if not iso:
+        return 1e9
+    try:
+        then = datetime.fromisoformat(iso)
+    except ValueError:
+        return 1e9
+    return (datetime.now(timezone.utc) - then).total_seconds() / 60
+
+
+async def run() -> int:
+    cfg_mod.ensure_dirs()
+    cfg = cfg_mod.load()
+
+    state = store.load_state()
+    items = store.load_items()
+    seen: set[str] = set(state.get("seen_ids") or [])
+    first_run = not seen
+    state.setdefault("accounts", {})
+
+    status, error = "ok", None
+    counts = {"fetched": 0, "new": 0, "kept": 0, "dropped": 0, "retweets": 0,
+              "context": 0, "llm_calls": 0, "llm_degraded": 0}
+    profiles: dict[str, dict] = {}
+    rows: list[dict] = []
+    client = None
+
+    try:
+        client = await fetch.make_client(cfg)
+        if not await client.is_logged_in():
+            status, error = "auth", "cookie 失效：登录态为 false"
+        else:
+            for handle in cfg.handles:
+                try:
+                    profile, account_rows = await fetch.fetch_account(
+                        client, handle, cfg.per_account_limit, cfg.max_retries
+                    )
+                    profiles[handle] = profile
+                    rows.extend(account_rows)
+                except Exception as exc:  # noqa: BLE001
+                    st, msg = _classify(exc)
+                    if st == "auth":
+                        raise
+                    status, error = ("partial" if status == "ok" else status), msg
+    except Exception as exc:  # noqa: BLE001
+        st, msg = _classify(exc)
+        status = status if status != "ok" else st
+        error = error or msg
+
+    if status == "ok" or rows:
+        # 同一推文可能同时出现在 Tweets 和 Replies 两个时间线
+        uniq: dict[str, dict] = {}
+        for row in rows:
+            if row["id"] not in seen:
+                uniq.setdefault(row["id"], row)
+        fresh = list(uniq.values())
+        counts["fetched"] = len(rows)
+        counts["new"] = len(fresh)
+
+        for row in fresh:
+            verdict = grade_mod.grade(row["text"], row["kind"])
+            row.update(verdict)
+            row["backfill"] = first_run
+            row["name"] = profiles.get(row["handle"], {}).get("name", row["handle"])
+            if verdict["priority"] == 2:
+                counts["dropped"] += 1
+                if "retweet" in verdict["tags"]:
+                    counts["retweets"] += 1
+
+        keep = [r for r in fresh if r["priority"] < 2]
+
+        # 给回复补父推正文：只看规则已经收下的，且限流
+        budget = CONTEXT_BUDGET
+        if client is not None:
+            for row in keep:
+                if budget <= 0:
+                    break
+                if row["kind"] == "reply" and row.get("in_reply_to"):
+                    parent = await fetch.fetch_context(client, row["in_reply_to"])
+                    if parent:
+                        row["context"] = parent
+                        counts["context"] += 1
+                    budget -= 1
+
+        stats = llm.refine(keep, cfg)
+        counts["llm_calls"] = stats["calls"]
+        counts["llm_degraded"] = stats["degraded"]
+        keep = [r for r in keep if r["priority"] < 2]
+        counts["kept"] = len(keep)
+
+        if keep:
+            items = store.merge_new(items, keep, cfg.max_items)
+
+        seen.update(uniq.keys())
+        state["seen_ids"] = list(seen)[-SEEN_CAP:]
+
+    now = store.now_iso()
+    for handle in cfg.handles:
+        entry = state["accounts"].get(handle, {})
+        entry.update(profiles.get(handle, {}))
+        entry["last_seen"] = now
+        state["accounts"][handle] = entry
+
+    meta = {
+        "title": cfg.site_title,
+        "generated_at": now,
+        "last_run": now,
+        "status": status,
+        "error": error,
+        "accounts": [
+            {"handle": h, "name": state["accounts"].get(h, {}).get("name", h)}
+            for h in cfg.handles
+        ],
+        "counts": counts,
+        "total_items": len(items),
+        "llm_enabled": cfg.llm_enabled,
+    }
+
+    store.save_items(items, cfg.max_items)
+
+    changed = counts["kept"] > 0
+    unhealthy = status not in {"ok"}
+    due = _age_minutes(state.get("public_meta_at")) >= HEARTBEAT_MINUTES
+    if first_run or changed or unhealthy or due:
+        store.save_meta(meta)
+        ok, msg = publish.publish(
+            cfg_mod.ROOT,
+            f"data: +{counts['kept']} 条" if changed else f"chore: 心跳 {status}",
+        )
+        if ok:
+            state["public_meta_at"] = now
+        else:
+            error = error or msg
+            status = "error"
+        state["status"] = status
+        state["last_error"] = error
+    store.save_state(state)
+
+    print(
+        f"[{now}] status={status} fetched={counts['fetched']} new={counts['new']} "
+        f"kept={counts['kept']} dropped={counts['dropped']} rt={counts['retweets']} "
+        f"llm={counts['llm_calls']}/{counts['llm_degraded']} total={len(items)}"
+        + (f" error={error}" if error else "")
+    )
+    if status == "auth":
+        return 2
+    if status in {"network", "ratelimit", "error"}:
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(run()))
