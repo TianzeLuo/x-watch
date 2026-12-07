@@ -6,9 +6,9 @@
 
 页面：<https://tianzeluo.github.io/x-watch/>
 
-> 首次使用需要在仓库里开一次 Pages：**Settings → Pages → Build and deployment →
-> Source 选 `Deploy from a branch`，Branch 选 `main` / `/ (root)`**，保存即可。
-> 之后每次 push 自动重新发布，不用再管。
+> Pages 用分支部署：`main` / `(root)`，每次 push 后约 1 分钟自动重新发布。
+> 注意它是"推送触发"的——刚开启 Pages 时如果不 push，就不会有第一次构建，
+> 页面会一直是 404。
 
 ## 它是怎么工作的
 
