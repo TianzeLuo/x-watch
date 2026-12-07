@@ -9,13 +9,17 @@
   "url": "https://x.com/_mohansolo/status/2129671417801441444",
   "likes": 3423,
   "replies": 344,
-  "priority": 0,
+  "priority": 1,
   "tags": [
-   "quota"
+   "Antigravity",
+   "context window",
+   "quota",
+   "feature"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 设置新增上下文窗口与额度用量可视化，方便监控消耗。"
  },
  {
   "id": "2129389588741542077",
@@ -29,13 +33,15 @@
   "replies": 21,
   "priority": 1,
   "tags": [
-   "launch",
-   "improve"
+   "Antigravity",
+   "cache hit rate",
+   "API"
   ],
-  "reason": "rule:p1",
+  "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "context": "Google fixed Gemini 4 Neon's caching in Antigravity. In launch week, cache misses were about 80% of what Neon cost to run. Now they're about 40%. (1/4)🧵 https://t.co/OxZJyFbmk8"
+  "context": "Google fixed Gemini 4 Neon's caching in Antigravity. In launch week, cache misses were about 80% of what Neon cost to run. Now they're about 40%. (1/4)🧵 https://t.co/OxZJyFbmk8",
+  "zh": "负责人称 Antigravity 上线时缓存命中率约86%，并在提升全平台 API 缓存效率。"
  },
  {
   "id": "2129336314948681895",
@@ -49,13 +55,15 @@
   "replies": 2615,
   "priority": 0,
   "tags": [
-   "reset",
-   "resetting",
-   "quota"
+   "Antigravity",
+   "Gemini",
+   "quota reset",
+   "users"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 周活达 500 万，所有用户的 Gemini 额度已重置。"
  },
  {
   "id": "2129020812846125450",
@@ -67,13 +75,17 @@
   "url": "https://x.com/_mohansolo/status/2129020812846125450",
   "likes": 3782,
   "replies": 690,
-  "priority": 1,
+  "priority": 0,
   "tags": [
-   "release"
+   "Antigravity",
+   "remote agents",
+   "browser use",
+   "scheduled actions"
   ],
-  "reason": "rule:p1",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 远程智能体新增浏览器操作、定时任务和 /swarm，可执行更多本地代理任务。"
  },
  {
   "id": "2128636020346483147",
@@ -87,12 +99,14 @@
   "replies": 487,
   "priority": 1,
   "tags": [
-   "improve",
-   "improvement"
+   "Antigravity",
+   "quality-of-life",
+   "updates"
   ],
-  "reason": "rule:weak",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 推出体验优化，更多更新将于明日公布。"
  },
  {
   "id": "2128395632465576043",
@@ -106,11 +120,13 @@
   "replies": 2159,
   "priority": 0,
   "tags": [
-   "reset"
+   "reset",
+   "quota"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "额度重置已完成，订阅者可继续使用。"
  },
  {
   "id": "2128180097371021400",
@@ -122,13 +138,16 @@
   "url": "https://x.com/thsottiaux/status/2128180097371021400",
   "likes": 8186,
   "replies": 1288,
-  "priority": 1,
+  "priority": 0,
   "tags": [
-   "plan"
+   "Dots",
+   "EU",
+   "Plus"
   ],
-  "reason": "rule:weak",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "Dots 已向欧盟及 Plus 用户开放，并纳入套餐，可直接使用。"
  },
  {
   "id": "2127987172976529572",
@@ -142,11 +161,13 @@
   "replies": 2172,
   "priority": 0,
   "tags": [
-   "reset"
+   "quota reset",
+   "timing"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "本轮额度重置已完成；明天也会重置，时间改为当天结束前不固定时刻。"
  },
  {
   "id": "2127648858826223888",
@@ -160,13 +181,14 @@
   "replies": 2078,
   "priority": 0,
   "tags": [
-   "reset",
-   "resetting",
-   "quota"
+   "quota reset",
+   "model availability",
+   "Antigravity"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 为全体用户重置 Gemini 配额，并下架部分模型、集中 Neon 容量。"
  },
  {
   "id": "2127647342405054646",
@@ -180,11 +202,14 @@
   "replies": 5452,
   "priority": 0,
   "tags": [
-   "reset"
+   "global reset",
+   "quota",
+   "rate limits"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "明天下午4点左右（太平洋时间）将全局重置，额度或限流状态会恢复。"
  },
  {
   "id": "2127598572006744189",
@@ -198,11 +223,15 @@
   "replies": 1645,
   "priority": 1,
   "tags": [
-   "update"
+   "Antigravity",
+   "Terms of Service",
+   "AGY Harness",
+   "acceptable use"
   ],
-  "reason": "rule:weak",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 更新服务条款，明确允许从其他 Harness 调用 AGY Harness。"
  },
  {
   "id": "2126383370091556884",
@@ -214,15 +243,17 @@
   "url": "https://x.com/_mohansolo/status/2126383370091556884",
   "likes": 5509,
   "replies": 766,
-  "priority": 1,
+  "priority": 0,
   "tags": [
-   "shipping",
+   "Antigravity",
    "release",
-   "improve"
+   "Auto mode",
+   "GitHub integration"
   ],
-  "reason": "rule:p1",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 发布新版本：Auto 模式误审批减少15%，并新增原生 GitHub 集成。"
  },
  {
   "id": "2125853628250599730",
@@ -236,12 +267,13 @@
   "replies": 2258,
   "priority": 0,
   "tags": [
-   "reset",
-   "banked"
+   "banked reset",
+   "usage limits"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "额度结转重置已上线，订阅者可使用累积额度重置。"
  },
  {
   "id": "2125851902009311306",
@@ -255,13 +287,14 @@
   "replies": 2244,
   "priority": 0,
   "tags": [
-   "reset",
-   "resetting",
-   "quota"
+   "Antigravity",
+   "Gemini",
+   "quota reset"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "感恩节为所有 Antigravity 用户重置 Gemini 配额，可立即恢复使用额度。"
  },
  {
   "id": "2125784147889393806",
@@ -276,11 +309,13 @@
   "priority": 0,
   "tags": [
    "billing",
-   "fixed"
+   "usage limits",
+   "GPT-6.2"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "GPT-6.2计费错误已修复，同等使用将多扣额度，限额约提前40%耗尽。"
  },
  {
   "id": "2125641696377712968",
@@ -294,11 +329,15 @@
   "replies": 1088,
   "priority": 0,
   "tags": [
+   "Antigravity",
+   "Neon",
+   "caching",
    "quota"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity Neon缓存命中率再增4.5%，订阅额度可多完成28%任务。"
  },
  {
   "id": "2125337132021780867",
@@ -312,11 +351,15 @@
   "replies": 651,
   "priority": 0,
   "tags": [
-   "quota"
+   "Antigravity",
+   "quota",
+   "performance",
+   "release"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Varun Mohan"
+  "name": "Varun Mohan",
+  "zh": "Antigravity 新版在 Neon 上每任务少耗 12% 配额、快 17%。"
  },
  {
   "id": "2125299248782778588",
@@ -330,12 +373,15 @@
   "replies": 1516,
   "priority": 0,
   "tags": [
-   "reset",
-   "banked"
+   "ChatGPT Business",
+   "banked reset",
+   "fast mode",
+   "promotion"
   ],
-  "reason": "rule:p0",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "Business 用户可获一次额度重置及免费快速模式，优惠至 12 月 31 日。"
  },
  {
   "id": "2125284868414394550",
@@ -349,11 +395,15 @@
   "replies": 3609,
   "priority": 1,
   "tags": [
-   "improve"
+   "Chat",
+   "Work",
+   "Pro",
+   "rollout"
   ],
-  "reason": "rule:weak",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "Pro用户开始小范围试用合并后的Chat与Work体验，后续将逐步扩大。"
  },
  {
   "id": "2124998553856844186",
@@ -367,11 +417,13 @@
   "replies": 1156,
   "priority": 1,
   "tags": [
-   "improve",
-   "improvement"
+   "ChatGPT",
+   "quality",
+   "app experience"
   ],
-  "reason": "rule:weak",
+  "reason": "llm",
   "backfill": true,
-  "name": "Tibo"
+  "name": "Tibo",
+  "zh": "ChatGPT答案质量将明显提升，并持续优化速度与聊天、工作的整合体验。"
  }
 ]

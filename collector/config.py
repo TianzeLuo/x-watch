@@ -57,11 +57,25 @@ def _load_cookies() -> dict:
 
 
 def _load_key() -> str | None:
-    path = SECRETS / "openai_key"
-    if not path.exists():
-        return None
-    key = path.read_text(encoding="utf-8").strip()
-    return key or None
+    """支持两种写法：.secrets/openai_key（纯文本）或 .secrets/.env.local（KEY=VALUE）。"""
+    plain = SECRETS / "openai_key"
+    if plain.exists():
+        key = plain.read_text(encoding="utf-8").strip()
+        if key:
+            return key
+
+    env_file = SECRETS / ".env.local"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            name, value = line.split("=", 1)
+            if name.strip() in {"OPENAI_API_KEY", "OPENAI_KEY"}:
+                value = value.strip().strip('"').strip("'")
+                if value:
+                    return value
+    return None
 
 
 def load() -> Config:

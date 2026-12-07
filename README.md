@@ -42,7 +42,8 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 }
 ```
 
-**`.secrets/openai_key`**（可选）——一行 API key。没有它也能跑，只是没有中文摘要，判级退回规则水平。
+**`.secrets/.env.local`**（可选）——一行 `OPENAI_API_KEY=sk-...`。没有它也能跑，只是没有中文摘要，判级退回规则水平。
+（也认 `.secrets/openai_key`，纯文本一行 key。）
 
 ## 日常
 
@@ -83,7 +84,7 @@ handles = ["thsottiaux", "_mohansolo", "someone_else"]
 enabled = false
 ```
 
-采集照常，只是没有中文摘要。也可以只删 `.secrets/openai_key`，效果一样。
+采集照常，只是没有中文摘要。也可以把 `.secrets/.env.local` 里的 key 删掉，效果一样。
 
 ## 排错
 

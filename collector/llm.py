@@ -46,7 +46,8 @@ def _read(path, default):
 
 def _write(path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 
 
 def _budget_left(cap: int) -> int:
@@ -98,7 +99,6 @@ def _call(client: httpx.Client, cfg, item: dict) -> dict | None:
     }
     body = {
         "model": cfg.llm_model,
-        "temperature": 0,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM},
@@ -117,7 +117,7 @@ def _call(client: httpx.Client, cfg, item: dict) -> dict | None:
 
 def refine(items: list[dict], cfg) -> dict:
     """就地修改 items，返回统计。失败条目保持规则结果。"""
-    stats = {"calls": 0, "degraded": 0, "dropped": 0, "cached": 0}
+    stats = {"calls": 0, "degraded": 0, "dropped": 0, "cached": 0, "last_error": None}
     if not items or not cfg.llm_enabled:
         return stats
 
@@ -142,7 +142,8 @@ def refine(items: list[dict], cfg) -> dict:
             else:
                 try:
                     verdict = _call(client, cfg, item)
-                except Exception:  # noqa: BLE001
+                except Exception as exc:  # noqa: BLE001
+                    stats["last_error"] = f"{type(exc).__name__}: {exc}"[:200]
                     verdict = None
                 if verdict is None:
                     stats["degraded"] += 1
