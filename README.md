@@ -6,6 +6,10 @@
 
 页面：<https://tianzeluo.github.io/x-watch/>
 
+> 首次使用需要在仓库里开一次 Pages：**Settings → Pages → Build and deployment →
+> Source 选 `Deploy from a branch`，Branch 选 `main` / `/ (root)`**，保存即可。
+> 之后每次 push 自动重新发布，不用再管。
+
 ## 它是怎么工作的
 
 ```
