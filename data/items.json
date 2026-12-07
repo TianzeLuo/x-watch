@@ -1,5 +1,30 @@
 [
  {
+  "id": "2130061663785402705",
+  "handle": "_mohansolo",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@tenignull @natolambert Email hiding is an option in the most recent release across all apps and there has been an env var to hide it for CLI for some time.\n\nLet’s fix these other issues @shengzheyao",
+  "media": [],
+  "created_at": "2026-12-07T22:07:29+00:00",
+  "in_reply_to": "2129922982604599721",
+  "url": "https://x.com/_mohansolo/status/2130061663785402705",
+  "likes": 1,
+  "replies": 0,
+  "priority": 1,
+  "tags": [
+   "email hiding",
+   "CLI",
+   "environment variable",
+   "bug fixes"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "context": "> no ctrl-s for stashing\n> no /status to get <conversation_id> wo exiting\n> no bare agy resume, only agy resume <conversation_id> or agy conversations list\n> very inconsistent exit perf, i even built a custom exit workflow into gnulltty cuz of this\n\nand i say this with much luv to @_mohansolo cuz they generally fix shit, AND /grill-me is AMAZING, not just good AMAZING, pls pls pls pls pls dont fuc",
+  "zh": "最新版各应用已支持隐藏邮箱，CLI 也可用环境变量隐藏；其他问题将跟进修复。"
+ },
+ {
   "id": "2129671417801441444",
   "handle": "_mohansolo",
   "kind": "tweet",
