@@ -2,7 +2,21 @@
 from __future__ import annotations
 
 import subprocess
+import sys
 from pathlib import Path
+
+_WIN = sys.platform == "win32"
+
+
+def _hidden() -> dict:
+    """pythonw 没有控制台，直接起 git.exe 时 Windows 会给子进程新建一个控制台窗口。
+    CREATE_NO_WINDOW 才是真的"不创建窗口"，比 SW_HIDE 更彻底。"""
+    if not _WIN:
+        return {}
+    info = subprocess.STARTUPINFO()
+    info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    info.wShowWindow = subprocess.SW_HIDE
+    return {"startupinfo": info, "creationflags": subprocess.CREATE_NO_WINDOW}
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
@@ -13,6 +27,7 @@ def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
         text=True,
         encoding="utf-8",
         errors="replace",
+        **_hidden(),
     )
 
 
