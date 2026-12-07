@@ -1,5 +1,30 @@
 [
  {
+  "id": "2130078402610966626",
+  "handle": "_mohansolo",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@ErwinWu000 @kevinhou22 @rodydavis Have you updated the version. Cross conversation messaging and wake up should work.",
+  "media": [],
+  "created_at": "2026-12-07T23:14:00+00:00",
+  "in_reply_to": "2129948041683808434",
+  "url": "https://x.com/_mohansolo/status/2130078402610966626",
+  "likes": 6,
+  "replies": 1,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "cross-conversation messa",
+   "wake-up",
+   "version update"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "context": "This is why I say AntiGravity still needs more polish, otherwise it is wasting a great model like Gemini 4. @kevinhou22 @_mohansolo @rodydavis\n\nI asked Neon to send a message to another conversation, and Neon said it didn't have that feature and couldn't do it.\nThen I told it that it actually does have this feature and had done it before.\nNext, Neon tried several unrelated features like /swarm. I ",
+  "zh": "更新版本后，跨对话消息和唤醒功能应可用。"
+ },
+ {
   "id": "2130061663785402705",
   "handle": "_mohansolo",
   "kind": "reply",
