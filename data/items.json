@@ -1,5 +1,29 @@
 [
  {
+  "id": "2130404427077242946",
+  "handle": "_mohansolo",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@RohanPhadte Good release!",
+  "media": [],
+  "created_at": "2026-12-08T20:49:31+00:00",
+  "in_reply_to": "2130392456160251955",
+  "url": "https://x.com/_mohansolo/status/2130404427077242946",
+  "likes": 0,
+  "replies": 1,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "v2.39.0",
+   "release"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "context": "Another Release - Antigravity v2.39.0 is rolling out now. A few of the highlights in the 🧵 below: https://t.co/AvbRDpBjxw",
+  "zh": "Antigravity v2.39.0 正在发布，带来新版本更新。"
+ },
+ {
   "id": "2130349590910218556",
   "handle": "_mohansolo",
   "kind": "tweet",
