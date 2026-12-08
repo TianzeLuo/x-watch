@@ -1,5 +1,28 @@
 [
  {
+  "id": "2130349590910218556",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Nano banana 3 is rolling out to all plans of Antigravity with a nice easter egg 🍌\n\nEnjoy generating some great images and designs, truly a step function improvement!",
+  "media": [],
+  "created_at": "2026-12-08T17:11:37+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2130349590910218556",
+  "likes": 389,
+  "replies": 66,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "Nano Banana 3",
+   "image generation"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "zh": "Antigravity 全套餐开始上线 Nano Banana 3，可生成效果更好的图片与设计。"
+ },
+ {
   "id": "2130078402610966626",
   "handle": "_mohansolo",
   "kind": "reply",
