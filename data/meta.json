@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-08T20:51:52+00:00",
- "last_run": "2026-12-08T20:51:52+00:00",
+ "generated_at": "2026-12-08T22:21:44+00:00",
+ "last_run": "2026-12-08T22:21:44+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -17,11 +17,11 @@
  "counts": {
   "fetched": 77,
   "new": 1,
-  "kept": 1,
-  "dropped": 0,
+  "kept": 0,
+  "dropped": 1,
   "retweets": 0,
-  "context": 1,
-  "llm_calls": 1,
+  "context": 0,
+  "llm_calls": 0,
   "llm_degraded": 0
  },
  "total_items": 24,
