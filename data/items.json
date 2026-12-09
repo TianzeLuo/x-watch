@@ -1,5 +1,28 @@
 [
  {
+  "id": "2130797063868965307",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Your ultra subscription can now be used with other major harnesses for the next month!",
+  "media": [],
+  "created_at": "2026-12-09T22:49:42+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2130797063868965307",
+  "likes": 56,
+  "replies": 15,
+  "priority": 1,
+  "tags": [
+   "Ultra subscription",
+   "harnesses",
+   "cross-platform"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "zh": "Ultra 订阅接下来一个月可用于其他主流 harness，使用范围扩大。"
+ },
+ {
   "id": "2130404427077242946",
   "handle": "_mohansolo",
   "kind": "reply",
