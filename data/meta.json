@@ -1,9 +1,9 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-09T11:51:42+00:00",
- "last_run": "2026-12-09T11:51:42+00:00",
- "status": "error",
- "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: SSL_ERROR_SYSCALL in connection to x.com:443 . See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+ "generated_at": "2026-12-09T12:52:04+00:00",
+ "last_run": "2026-12-09T12:52:04+00:00",
+ "status": "ok",
+ "error": null,
  "accounts": [
   {
    "handle": "thsottiaux",
@@ -15,7 +15,7 @@
   }
  ],
  "counts": {
-  "fetched": 0,
+  "fetched": 77,
   "new": 0,
   "kept": 0,
   "dropped": 0,
