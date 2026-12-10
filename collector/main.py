@@ -20,7 +20,10 @@ def _classify(exc: BaseException) -> tuple[str, str]:
         return "auth", msg
     if name == "TooManyRequests":
         return "ratelimit", msg
-    if "Timeout" in name or "Connect" in name or "Proxy" in name:
+    # 代理抖动 / DNS / TLS 这类都算网络问题，页头显示黄色而不是红色
+    if any(k in name for k in ("Timeout", "Connect", "Proxy", "SSL", "Network", "Resolution")):
+        return "network", msg
+    if "connection" in str(exc).lower() or "ssl" in str(exc).lower():
         return "network", msg
     return "error", msg
 
