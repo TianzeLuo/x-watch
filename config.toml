@@ -17,6 +17,9 @@ request_timeout = 45
 title = "x-watch"
 # 站点最多保留多少条动态
 max_items = 400
+# 没有新内容时，最多多久补一次 commit（用来告诉页面"采集还活着"）
+# 有内容或状态变化时会立刻发布，不受这个限制
+heartbeat_minutes = 180
 
 [llm]
 # 关掉也能跑，只是没有中文摘要、精确度退回规则水平。

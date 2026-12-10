@@ -55,7 +55,7 @@
     }
     const ageMin = (Date.now() - Date.parse(m.last_run || m.generated_at || 0)) / 60000;
     let cls = "status--ok";
-    let text = `${rel(m.last_run)}更新`;
+    let text = `${rel(m.last_run)}检查`;
 
     if (m.status === "auth") {
       cls = "status--err";
@@ -69,9 +69,13 @@
     } else if (m.status === "partial") {
       cls = "status--warn";
       text = `部分账号失败 · ${rel(m.last_run)}`;
-    } else if (ageMin > 180) {
-      cls = "status--warn";
-      text = `已 ${Math.round(ageMin / 60)} 小时未更新`;
+    } else {
+      // 心跳间隔由服务端给出，超过 2 倍还没发布就说明真的卡住了
+      const hb = Number(m.heartbeat_minutes) || 180;
+      if (ageMin > hb * 2 + 30) {
+        cls = "status--warn";
+        text = `已 ${Math.round(ageMin / 60)} 小时没有检查`;
+      }
     }
     el.className = `status ${cls}`;
     el.textContent = text;

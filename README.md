@@ -55,6 +55,22 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 **`.secrets/.env.local`**（可选）——一行 `OPENAI_API_KEY=sk-...`。没有它也能跑，只是没有中文摘要，判级退回规则水平。
 （也认 `.secrets/openai_key`，纯文本一行 key。）
 
+## 什么时候会发布
+
+这个站没有后端，页面能看到的"最后检查时间"就是最后一次 commit 的时间。所以：
+
+| 触发条件 | 是否立刻发布 |
+| :-- | :-- |
+| 有新内容 | 立刻 |
+| 状态变了（出错 / 恢复） | 立刻 |
+| 什么都没有 | 最多等 `heartbeat_minutes`（默认 180 分钟）补一次 |
+
+心跳只为一件事存在：让"真的没消息"和"采集已经死了"在页面上能区分开。
+同一个错误连续出现不会每轮都提交——只在状态变化时发一次，之后按心跳补。
+
+嫌提交太多就在 `config.toml` 里调大 `[site].heartbeat_minutes`（最小 15）；
+想更灵敏就调到 60。页头的"太久没检查"提醒会自动跟着这个值走。
+
 ## 重置面板怎么判断的
 
 每条推文进 LLM 时，除了判级和摘要，还会抽一个 `reset` 事件：
@@ -128,7 +144,7 @@ enabled = false
 | 页头红条 "cookie 失效" | `auth_token` / `ct0` 过期 | 重新导出，见上 |
 | 日志里有 `Invalid port` / 连接失败 | 代理没开，或 `config.toml` 的 `[fetch].proxy` 不对 | 确认 Clash 在 7897，或改配置 |
 | 日志 `TooManyRequests` | 抓太频，被限流 | 不用管，下一轮会自己恢复；持续出现就降频 |
-| 页面一直没更新 | 计划任务没跑 | `schtasks /Query /TN x-watch`，看 Last Run Result |
+| 页面一直没更新 | 计划任务没跑，或距上次心跳还不到 `heartbeat_minutes` | `schtasks /Query /TN x-watch` 看 Last Run Result；再核对 `logs/run.log` 最后一行的时间 |
 | 页面白屏，控制台报 CORS | 用 `file://` 直接打开 | 用 GitHub Pages，或本地 `python -m http.server` |
 | 每 30 分钟闪一下黑窗 | 任务还在用 `run.cmd`，或 `git` 子进程没加 `CREATE_NO_WINDOW` | 重跑 `scripts\setup.ps1`；`publish.py` 已处理 |
 | 重置面板一直"无预告" | 最近 24 小时确实没有重置事件；或 LLM 没识别出来 | 看 `data/items.json` 里有没有 `reset` 字段 |

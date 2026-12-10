@@ -31,6 +31,7 @@ class Config:
     request_timeout: int
     site_title: str
     max_items: int
+    heartbeat_minutes: int
     llm_enabled: bool
     llm_base_url: str
     llm_model: str
@@ -105,6 +106,7 @@ def load() -> Config:
         request_timeout=int(fetch.get("request_timeout", 45)),
         site_title=str(site.get("title", "x-watch")),
         max_items=int(site.get("max_items", 400)),
+        heartbeat_minutes=max(15, int(site.get("heartbeat_minutes", 180))),
         llm_enabled=bool(llm.get("enabled", True)) and bool(key),
         llm_base_url=str(llm.get("base_url", "https://api.openai.com/v1")).rstrip("/"),
         llm_model=str(llm.get("model", "gpt-6-luna")),

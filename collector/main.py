@@ -7,8 +7,8 @@ from datetime import datetime, timedelta, timezone
 
 from . import config as cfg_mod
 from . import fetch, grade as grade_mod, llm, publish, reset as reset_mod, store
+from .policy import should_publish
 
-HEARTBEAT_MINUTES = 60
 CONTEXT_BUDGET = 10
 SEEN_CAP = 3000
 
@@ -161,6 +161,7 @@ async def run() -> int:
         "counts": counts,
         "total_items": len(items),
         "llm_enabled": cfg.llm_enabled,
+        "heartbeat_minutes": cfg.heartbeat_minutes,
         "resets": reset_mod.fold(items),
         "resets_last": reset_mod.last_done(items),
     }
@@ -168,14 +169,25 @@ async def run() -> int:
     store.save_items(items, cfg.max_items)
 
     changed = counts["kept"] > 0
-    unhealthy = status not in {"ok"}
-    due = _age_minutes(state.get("public_meta_at")) >= HEARTBEAT_MINUTES
-    if first_run or changed or unhealthy or due:
+    publish_now = should_publish(
+        first_run=first_run,
+        changed=changed,
+        status=status,
+        last_status=state.get("status"),
+        age_minutes=_age_minutes(state.get("public_meta_at")),
+        heartbeat_minutes=cfg.heartbeat_minutes,
+    )
+    if publish_now:
         store.save_meta(meta)
-        ok, msg = publish.publish(
-            cfg_mod.ROOT,
-            f"data: +{counts['kept']} 条" if changed else f"chore: 心跳 {status}",
-        )
+        if changed:
+            message = f"data: +{counts['kept']} 条"
+        elif status != "ok":
+            message = f"chore: 状态 {status}"
+        elif state.get("status") != "ok":
+            message = "chore: 恢复 ok"
+        else:
+            message = "chore: 心跳"
+        ok, msg = publish.publish(cfg_mod.ROOT, message)
         if ok:
             state["public_meta_at"] = now
         else:
