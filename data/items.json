@@ -1,5 +1,29 @@
 [
  {
+  "id": "2131128419987710446",
+  "handle": "_mohansolo",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@boringmarketer You will see improvements on all of these.\n\nWhat tighter integrations on workspace would you like the most?",
+  "media": [],
+  "created_at": "2026-12-10T20:46:24+00:00",
+  "in_reply_to": "2131023981952008464",
+  "url": "https://x.com/_mohansolo/status/2131128419987710446",
+  "likes": 4,
+  "replies": 1,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "workspace integrations",
+   "roadmap"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "context": "ok this is my google antigravity wishlist after using it exclusively this week:\n\n1. artifacts: it feels like there can be a much tighter flow / integration with other google services. docs, sheets, slides.\n\n2. persistent/cloud agents: I want to be able to easily continue my work outside of my desktop. this feels like a big gap. I'm using antigravity and grokbot (which I really like), but would lik",
+  "zh": "Antigravity 负责人称工作区集成等方面都会改进，后续值得关注。"
+ },
+ {
   "id": "2130797063868965307",
   "handle": "_mohansolo",
   "kind": "tweet",
