@@ -1,5 +1,64 @@
 [
  {
+  "id": "2131498097675243777",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@shownotover Silly goose. Try it first. We also have 3X usage in the plans!",
+  "media": [],
+  "created_at": "2026-12-11T21:15:22+00:00",
+  "in_reply_to": "2131477888826548228",
+  "url": "https://x.com/thsottiaux/status/2131498097675243777",
+  "likes": 77,
+  "replies": 12,
+  "priority": 1,
+  "tags": [
+   "codex",
+   "usage",
+   "plans"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "🚨 codex users!!!\n\nDO NOT USE GPT-6.3 ASTRA on $20 plan!!!\n\nI repeat!!\n\nDO NOT USE GPT-6.3 ASTRA!!\n\nIt is 50% more token hungry than GPT-6.2 Astra\n\nyou are gonna get way LESS usage\n\nStick to GPT-6.2 Sol for now and wait for GPT-6.3 Sol",
+  "zh": "Codex 付费计划包含 3 倍用量，可先试用 GPT-6.3 Astra。"
+ },
+ {
+  "id": "2131494304573215049",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀\n\nAnother fun fact, today is OpenAI's 11th birthday. It's December 11. Tweet went out at 11:11.\n\nTwo reasons to celebrate. Reset lands by 8pm PST. Enjoy.",
+  "media": [
+   {
+    "url": "https://pbs.twimg.com/amplify_video_thumb/2131493575963914240/img/gDs3hrRU27I-P7-Z.jpg",
+    "type": "video",
+    "w": 1080,
+    "h": 1350
+   }
+  ],
+  "created_at": "2026-12-11T21:00:18+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2131494304573215049",
+  "likes": 3395,
+  "replies": 462,
+  "priority": 0,
+  "tags": [
+   "GPT-6.3 Astra",
+   "usage reset",
+   "OpenAI"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": "2026-12-12T04:00:00Z"
+  },
+  "zh": "GPT-6.3 Astra 用量重置将于太平洋时间今晚8点前到达，额度影响扩大3倍。"
+ },
+ {
   "id": "2131473806346813510",
   "handle": "thsottiaux",
   "kind": "tweet",
