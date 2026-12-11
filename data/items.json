@@ -1,5 +1,29 @@
 [
  {
+  "id": "2131473806346813510",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "We are launching GPT-6.3 Astra with 3X the usage on paid plans compared to prior Astra models.\n\nUpdate the desktop app or CLI to get access. Also comes with new persistent mode, where GPT-6.3 Astra will go further, explore more and potentially work for days on your hardest tasks.",
+  "media": [],
+  "created_at": "2026-12-11T19:38:50+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2131473806346813510",
+  "likes": 2113,
+  "replies": 345,
+  "priority": 0,
+  "tags": [
+   "GPT-6.3 Astra",
+   "launch",
+   "usage",
+   "persistent mode"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "GPT-6.3 Astra 已发布，付费计划用量增至 3 倍并新增持久模式；更新桌面端或 CLI 即可使用。"
+ },
+ {
   "id": "2131467464085262744",
   "handle": "thsottiaux",
   "kind": "tweet",
