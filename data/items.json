@@ -1,5 +1,29 @@
 [
  {
+  "id": "2131467464085262744",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "GPT-6.3 Astra\n\nThis one is a banger. First model where it all clicks, smart, efficient, usable. Comes with native video and audio understanding. Is best in class, but somehow also incredibly affordable on task / cost basis. I cannot wait for you all to try it.\n\nAnd with 3X usage in the paid plans compared to previous Astra models so that you can use this all day.\n\nhttps://t.co/Zk7BcaFXMw",
+  "media": [],
+  "created_at": "2026-12-11T19:13:38+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2131467464085262744",
+  "likes": 3130,
+  "replies": 563,
+  "priority": 0,
+  "tags": [
+   "GPT-6.3 Astra",
+   "model release",
+   "video",
+   "audio"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "GPT-6.3 Astra 发布，支持原生音视频理解，付费计划用量提升至 3 倍。"
+ },
+ {
   "id": "2131128419987710446",
   "handle": "_mohansolo",
   "kind": "reply",
