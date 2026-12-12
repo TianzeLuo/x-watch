@@ -1,9 +1,9 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-12T03:51:57+00:00",
- "last_run": "2026-12-12T03:51:57+00:00",
- "status": "ok",
- "error": null,
+ "generated_at": "2026-12-12T04:21:59+00:00",
+ "last_run": "2026-12-12T04:21:59+00:00",
+ "status": "network",
+ "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: SSL_ERROR_SYSCALL in connection to abs.twimg.com:443 . See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
  "accounts": [
   {
    "handle": "thsottiaux",
@@ -15,7 +15,7 @@
   }
  ],
  "counts": {
-  "fetched": 78,
+  "fetched": 0,
   "new": 0,
   "kept": 0,
   "dropped": 0,
@@ -37,7 +37,7 @@
    "url": "https://x.com/thsottiaux/status/2131494304573215049",
    "handle": "thsottiaux",
    "product": "codex",
-   "phase_view": "announce"
+   "phase_view": "due"
   },
   "antigravity": null
  },
