@@ -1,5 +1,29 @@
 [
  {
+  "id": "2131814510151516209",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "We have legit never seen adoption of a model grow this fast and where traffic normally peaks it just keeps growing.\n\nSpeeds of GPT-6.3 Astra are slightly degraded on both default and fast speed on the plans, and we are shuffling a lot of compute quickly to fix. No issues on the API.",
+  "media": [],
+  "created_at": "2026-12-12T18:12:41+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2131814510151516209",
+  "likes": 1511,
+  "replies": 306,
+  "priority": 0,
+  "tags": [
+   "GPT-6.3 Astra",
+   "degraded speed",
+   "compute",
+   "API"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "GPT-6.3 Astra 套餐速度略有下降，正在调配算力修复；API 不受影响。"
+ },
+ {
   "id": "2131602423676641488",
   "handle": "thsottiaux",
   "kind": "tweet",
