@@ -1,5 +1,29 @@
 [
  {
+  "id": "2131850404975788448",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@zoedotai Talking about 5h limit on Plus 20 plan?",
+  "media": [],
+  "created_at": "2026-12-12T20:35:19+00:00",
+  "in_reply_to": "2131720184809562492",
+  "url": "https://x.com/thsottiaux/status/2131850404975788448",
+  "likes": 166,
+  "replies": 47,
+  "priority": 1,
+  "tags": [
+   "Plus 20",
+   "5h limit",
+   "usage"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "6.3 astra is amazing for design, 3D work and game dev\n\nnot a daily driver tho, it gobbles usage faster than fable 5.2\n\nopenai needs to drop 6.3 sol, \"almost as good as astra, at 1/5th price\"\n\nonly then will they have a true neon/opus competitor\n\n6.3 astra is a fable competitor",
+  "zh": "询问 Plus 20 套餐是否有 5 小时使用上限，未提及额度重置。"
+ },
+ {
   "id": "2131814510151516209",
   "handle": "thsottiaux",
   "kind": "tweet",
