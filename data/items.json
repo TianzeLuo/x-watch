@@ -13,15 +13,14 @@
   "replies": 2147,
   "priority": 1,
   "tags": [
-   "GPT-6.3 Astra",
    "Pro 100",
-   "free month",
-   "promo codes"
+   "GPT-6.3 Astra",
+   "giveaway"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
-  "zh": "可私信领取 Pro 100 免费月卡，试用 GPT-6.3 Astra；共发放 500 个兑换码。"
+  "zh": "可私信领取 Pro 100 免费月体验 GPT-6.3 Astra，共有 500 个兑换码。"
  },
  {
   "id": "2131850404975788448",
@@ -37,15 +36,15 @@
   "replies": 47,
   "priority": 1,
   "tags": [
-   "Plus 20",
-   "5h limit",
-   "usage"
+   "Codex",
+   "Plus",
+   "usage limit"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
   "context": "6.3 astra is amazing for design, 3D work and game dev\n\nnot a daily driver tho, it gobbles usage faster than fable 5.2\n\nopenai needs to drop 6.3 sol, \"almost as good as astra, at 1/5th price\"\n\nonly then will they have a true neon/opus competitor\n\n6.3 astra is a fable competitor",
-  "zh": "询问 Plus 20 套餐是否有 5 小时使用上限，未提及额度重置。"
+  "zh": "询问是否指 Plus 20 套餐的 5 小时额度限制。"
  },
  {
   "id": "2131814510151516209",
@@ -62,14 +61,14 @@
   "priority": 0,
   "tags": [
    "GPT-6.3 Astra",
-   "degraded speed",
+   "speed degradation",
    "compute",
    "API"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
-  "zh": "GPT-6.3 Astra 套餐速度略有下降，正在调配算力修复；API 不受影响。"
+  "zh": "GPT-6.3 Astra 两种订阅速度略降，团队正调配算力修复，API不受影响。"
  },
  {
   "id": "2131602423676641488",
@@ -93,12 +92,18 @@
   "priority": 0,
   "tags": [
    "GPT-6.3 Astra",
-   "release"
+   "Codex",
+   "reset"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
-  "zh": "GPT-6.3 Astra 今日发布，值得关注新模型上线。"
+  "zh": "GPT-6.3 Astra 已发布，Codex 额度重置已完成。",
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  }
  },
  {
   "id": "2131498097675243777",
@@ -114,15 +119,15 @@
   "replies": 12,
   "priority": 1,
   "tags": [
-   "codex",
-   "usage",
+   "Codex",
+   "3X usage",
    "plans"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
   "context": "🚨 codex users!!!\n\nDO NOT USE GPT-6.3 ASTRA on $20 plan!!!\n\nI repeat!!\n\nDO NOT USE GPT-6.3 ASTRA!!\n\nIt is 50% more token hungry than GPT-6.2 Astra\n\nyou are gonna get way LESS usage\n\nStick to GPT-6.2 Sol for now and wait for GPT-6.3 Sol",
-  "zh": "Codex 付费计划包含 3 倍用量，可先试用 GPT-6.3 Astra。"
+  "zh": "Codex 套餐提供 3 倍用量，可缓解新模型更耗 token 的影响。"
  },
  {
   "id": "2131494304573215049",
@@ -145,9 +150,9 @@
   "replies": 462,
   "priority": 0,
   "tags": [
-   "GPT-6.3 Astra",
+   "Codex",
    "usage reset",
-   "OpenAI"
+   "GPT-6.3 Astra"
   ],
   "reason": "llm",
   "backfill": false,
@@ -157,7 +162,7 @@
    "phase": "announce",
    "at": "2026-12-12T04:00:00Z"
   },
-  "zh": "GPT-6.3 Astra 用量重置将于太平洋时间今晚8点前到达，额度影响扩大3倍。"
+  "zh": "Codex 额度重置将于太平洋时间今晚8点前到账。"
  },
  {
   "id": "2131473806346813510",
@@ -174,14 +179,13 @@
   "priority": 0,
   "tags": [
    "GPT-6.3 Astra",
-   "launch",
-   "usage",
+   "3X usage",
    "persistent mode"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
-  "zh": "GPT-6.3 Astra 已发布，付费计划用量增至 3 倍并新增持久模式；更新桌面端或 CLI 即可使用。"
+  "zh": "GPT-6.3 Astra 已发布，付费计划用量提升至3倍并新增持久模式。"
  },
  {
   "id": "2131467464085262744",
@@ -198,14 +202,14 @@
   "priority": 0,
   "tags": [
    "GPT-6.3 Astra",
-   "model release",
-   "video",
-   "audio"
+   "native video",
+   "audio understanding",
+   "3X usage"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
-  "zh": "GPT-6.3 Astra 发布，支持原生音视频理解，付费计划用量提升至 3 倍。"
+  "zh": "GPT-6.3 Astra 发布，支持原生音视频理解，付费计划用量提升至此前的3倍。"
  },
  {
   "id": "2131128419987710446",
@@ -221,15 +225,15 @@
   "replies": 1,
   "priority": 1,
   "tags": [
-   "Antigravity",
    "workspace integrations",
+   "persistent agents",
    "roadmap"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Varun Mohan",
   "context": "ok this is my google antigravity wishlist after using it exclusively this week:\n\n1. artifacts: it feels like there can be a much tighter flow / integration with other google services. docs, sheets, slides.\n\n2. persistent/cloud agents: I want to be able to easily continue my work outside of my desktop. this feels like a big gap. I'm using antigravity and grokbot (which I really like), but would lik",
-  "zh": "Antigravity 负责人称工作区集成等方面都会改进，后续值得关注。"
+  "zh": "承诺改进工作区集成与云端代理，并征询最想要的集成方向。"
  },
  {
   "id": "2130797063868965307",
@@ -245,14 +249,14 @@
   "replies": 15,
   "priority": 1,
   "tags": [
-   "Ultra subscription",
-   "harnesses",
-   "cross-platform"
+   "Antigravity",
+   "Ultra",
+   "harnesses"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Varun Mohan",
-  "zh": "Ultra 订阅接下来一个月可用于其他主流 harness，使用范围扩大。"
+  "zh": "Ultra 订阅接下来一个月可用于其他主流 harness，扩展了订阅使用范围。"
  },
  {
   "id": "2130404427077242946",
@@ -276,7 +280,7 @@
   "backfill": false,
   "name": "Varun Mohan",
   "context": "Another Release - Antigravity v2.39.0 is rolling out now. A few of the highlights in the 🧵 below: https://t.co/AvbRDpBjxw",
-  "zh": "Antigravity v2.39.0 正在发布，带来新版本更新。"
+  "zh": "Antigravity v2.39.0 正在推出，可关注版本更新亮点。"
  },
  {
   "id": "2130349590910218556",
@@ -290,7 +294,7 @@
   "url": "https://x.com/_mohansolo/status/2130349590910218556",
   "likes": 389,
   "replies": 66,
-  "priority": 1,
+  "priority": 0,
   "tags": [
    "Antigravity",
    "Nano Banana 3",
@@ -299,7 +303,7 @@
   "reason": "llm",
   "backfill": false,
   "name": "Varun Mohan",
-  "zh": "Antigravity 全套餐开始上线 Nano Banana 3，可生成效果更好的图片与设计。"
+  "zh": "Antigravity 已向所有套餐推出 Nano Banana 3，可生成图片与设计。"
  },
  {
   "id": "2130078402610966626",
@@ -317,14 +321,14 @@
   "tags": [
    "Antigravity",
    "cross-conversation messa",
-   "wake-up",
+   "wake up",
    "version update"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Varun Mohan",
   "context": "This is why I say AntiGravity still needs more polish, otherwise it is wasting a great model like Gemini 4. @kevinhou22 @_mohansolo @rodydavis\n\nI asked Neon to send a message to another conversation, and Neon said it didn't have that feature and couldn't do it.\nThen I told it that it actually does have this feature and had done it before.\nNext, Neon tried several unrelated features like /swarm. I ",
-  "zh": "更新版本后，跨对话消息和唤醒功能应可用。"
+  "zh": "更新版本后，跨对话消息和唤醒功能应该可以使用。"
  },
  {
   "id": "2130061663785402705",
@@ -342,14 +346,14 @@
   "tags": [
    "email hiding",
    "CLI",
-   "environment variable",
+   "release",
    "bug fixes"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Varun Mohan",
   "context": "> no ctrl-s for stashing\n> no /status to get <conversation_id> wo exiting\n> no bare agy resume, only agy resume <conversation_id> or agy conversations list\n> very inconsistent exit perf, i even built a custom exit workflow into gnulltty cuz of this\n\nand i say this with much luv to @_mohansolo cuz they generally fix shit, AND /grill-me is AMAZING, not just good AMAZING, pls pls pls pls pls dont fuc",
-  "zh": "最新版各应用已支持隐藏邮箱，CLI 也可用环境变量隐藏；其他问题将跟进修复。"
+  "zh": "最新版本已在各应用加入隐藏邮箱选项，并将修复其他问题。"
  },
  {
   "id": "2129671417801441444",
@@ -380,7 +384,7 @@
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 设置新增上下文窗口与额度用量可视化，方便掌握额度消耗。"
+  "zh": "Antigravity 设置新增上下文窗口用量和额度可视化，方便了解额度消耗。"
  },
  {
   "id": "2129389588741542077",
@@ -404,7 +408,7 @@
   "backfill": true,
   "name": "Varun Mohan",
   "context": "Google fixed Gemini 4 Neon's caching in Antigravity.\n\nIn launch week, cache misses were about 80% of what Neon cost to run. Now they're about 40%. (1/4)🧵 https://t.co/OxZJyFbmk8",
-  "zh": "Antigravity上线时缓存命中率约86%，团队正改进API缓存，提升使用效率。"
+  "zh": "澄清 Antigravity 上线时缓存命中率约为 86%，团队正提升 API 缓存命中率。"
  },
  {
   "id": "2129336314948681895",
@@ -421,8 +425,8 @@
   "priority": 0,
   "tags": [
    "Antigravity",
-   "Gemini",
-   "quota reset"
+   "Gemini quota",
+   "reset"
   ],
   "reason": "llm",
   "backfill": true,
@@ -432,7 +436,7 @@
    "phase": "done",
    "at": null
   },
-  "zh": "Antigravity 正在为所有人重置 Gemini 配额，你可再次使用额度。"
+  "zh": "Antigravity 为所有人重置 Gemini 配额，额度已开始恢复。"
  },
  {
   "id": "2129020812846125450",
@@ -463,7 +467,7 @@
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 远程智能体新增浏览器操作、定时任务和 /swarm，可构建更多自动化流程。"
+  "zh": "Antigravity 远程智能体新增浏览器操作、定时任务和 /swarm，可执行更多自动化工作。"
  },
  {
   "id": "2128636020346483147",
@@ -481,12 +485,12 @@
   "tags": [
    "Antigravity",
    "quality of life",
-   "upcoming"
+   "settings"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 将继续推出更多改进，明天有新消息。"
+  "zh": "Antigravity 的设置体验有所改善，明天还会有更多更新。"
  },
  {
   "id": "2128395632465576043",
@@ -502,8 +506,8 @@
   "replies": 2181,
   "priority": 0,
   "tags": [
-   "Codex",
-   "quota reset"
+   "reset",
+   "codex"
   ],
   "reason": "llm",
   "backfill": true,
@@ -513,7 +517,7 @@
    "phase": "done",
    "at": null
   },
-  "zh": "Codex 额度重置已完成，可继续使用额度。"
+  "zh": "额度重置已完成，Codex 可继续使用。"
  },
  {
   "id": "2128180097371021400",
@@ -530,13 +534,13 @@
   "priority": 1,
   "tags": [
    "Dots",
-   "Plus",
-   "EU"
+   "EU",
+   "Plus"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "欧盟及 Plus 用户现已可使用 Dots，且包含在套餐内。"
+  "zh": "欧盟用户和 Plus 用户现可使用 Dots，且已包含在套餐内。"
  },
  {
   "id": "2127987172976529572",
@@ -552,8 +556,8 @@
   "replies": 2174,
   "priority": 0,
   "tags": [
-   "Codex",
-   "quota reset"
+   "quota",
+   "reset"
   ],
   "reason": "llm",
   "backfill": true,
@@ -563,7 +567,7 @@
    "phase": "announce",
    "at": null
   },
-  "zh": "Codex 明天会再次重置额度，具体时间未定。"
+  "zh": "额度传播已完成，明天还会再次重置。"
  },
  {
   "id": "2127648858826223888",
@@ -579,10 +583,10 @@
   "replies": 2079,
   "priority": 0,
   "tags": [
-   "Antigravity",
    "Gemini",
    "quota reset",
-   "model deprecation"
+   "model changes",
+   "Neon"
   ],
   "reason": "llm",
   "backfill": true,
@@ -592,7 +596,7 @@
    "phase": "done",
    "at": null
   },
-  "zh": "Antigravity 正在为所有用户重置 Gemini 额度，部分模型将下架。"
+  "zh": "AGY 正在为所有用户重置 Gemini 配额，部分模型将下架并集中容量到 Neon。"
  },
  {
   "id": "2127647342405054646",
@@ -620,7 +624,7 @@
    "phase": "announce",
    "at": "2026-12-03T00:00:00Z"
   },
-  "zh": "Codex 将于明天太平洋时间下午4点左右全局重置额度，可恢复使用额度。"
+  "zh": "Codex 全局额度将于明天重置，时间约为太平洋时间下午4点。"
  },
  {
   "id": "2127598572006744189",
@@ -638,12 +642,12 @@
   "tags": [
    "Antigravity",
    "Terms of Service",
-   "AGY harness"
+   "harness"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 更新服务条款，明确允许开发者从其他 harness 调用 AGY。"
+  "zh": "Antigravity 更新服务条款，允许跨 harness 调用，违规仅影响 AGY 访问且可申诉。"
  },
  {
   "id": "2126383370091556884",
@@ -666,14 +670,14 @@
   "replies": 766,
   "priority": 1,
   "tags": [
-   "release",
+   "Antigravity",
    "Auto mode",
    "GitHub integration"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 新版本将 Auto 模式多余审批减少 15%，并加入原生 GitHub 集成。"
+  "zh": "Antigravity 发布更新，Auto 模式不必要的审批减少 15%，并加入原生 GitHub 集成。"
  },
  {
   "id": "2125853628250599730",
@@ -690,7 +694,7 @@
   "priority": 0,
   "tags": [
    "Codex",
-   "quota reset"
+   "usage reset"
   ],
   "reason": "llm",
   "backfill": true,
@@ -700,7 +704,7 @@
    "phase": "done",
    "at": null
   },
-  "zh": "Codex 的额度重置已上线，可使用已补充的额度。"
+  "zh": "Codex 的额度重置已上线，可使用已存额度。"
  },
  {
   "id": "2125851902009311306",
@@ -716,7 +720,6 @@
   "replies": 2243,
   "priority": 0,
   "tags": [
-   "Antigravity",
    "Gemini",
    "quota",
    "reset"
@@ -729,7 +732,7 @@
    "phase": "done",
    "at": null
   },
-  "zh": "Antigravity 正在为所有用户重置 Gemini 配额，额度已补充。"
+  "zh": "Antigravity 正在为所有用户重置 Gemini 额度，额度已在重置中。"
  },
  {
   "id": "2125784147889393806",
@@ -746,13 +749,18 @@
   "priority": 0,
   "tags": [
    "billing",
-   "GPT-6.2",
-   "usage limits"
+   "usage allowance",
+   "banked reset"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "GPT-6.2计费错误已修复，同样任务将多耗额度、让你更快触及上限。"
+  "zh": "修正后部分模型更快消耗额度，并将为符合条件用户追加一次额度重置。",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": null
+  }
  },
  {
   "id": "2125641696377712968",
@@ -771,12 +779,12 @@
    "Antigravity",
    "Neon",
    "cache",
-   "quota"
+   "usage"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity 的 Neon 缓存命中率再提升4.5%，额度内可多完成28%任务"
+  "zh": "Antigravity 的 Neon 缓存命中率提升，订阅内可完成更多任务。"
  },
  {
   "id": "2125337132021780867",
@@ -793,14 +801,14 @@
   "priority": 1,
   "tags": [
    "Antigravity",
-   "Neon",
+   "AGY harness",
    "quota",
    "performance"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Varun Mohan",
-  "zh": "Antigravity新版本优化：Neon每任务少耗12%额度、快17%。"
+  "zh": "新版 Antigravity 在 Neon 上每任务少耗12%配额、快17%。"
  },
  {
   "id": "2125299248782778588",
@@ -828,7 +836,7 @@
    "phase": "done",
    "at": null
   },
-  "zh": "ChatGPT Business 获赠一次额度重置，且快速模式免费至12月31日。"
+  "zh": "ChatGPT Business 获赠一次额度重置，快速模式免费至12月31日。"
  },
  {
   "id": "2125284868414394550",
@@ -844,15 +852,14 @@
   "replies": 3609,
   "priority": 1,
   "tags": [
-   "Chat",
-   "Work",
+   "ChatGPT",
    "Pro",
    "rollout"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "OpenAI正向少量Pro用户推出Chat与Work合并体验，邀请反馈。"
+  "zh": "ChatGPT 开始向少量 Pro 用户推出 Chat 与 Work 合并体验，收集反馈后再扩大范围。"
  },
  {
   "id": "2124998553856844186",
@@ -870,11 +877,12 @@
   "tags": [
    "ChatGPT",
    "answer quality",
-   "rollout"
+   "app simplification",
+   "speed"
   ],
   "reason": "llm",
   "backfill": true,
   "name": "Tibo",
-  "zh": "ChatGPT 答案质量将显著提升，日常使用体验也会改善。"
+  "zh": "年底前 ChatGPT 答案质量和日常使用体验将显著提升。"
  }
 ]
