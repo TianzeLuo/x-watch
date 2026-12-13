@@ -1,5 +1,30 @@
 [
  {
+  "id": "2132177882277662828",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@StefanoGPT Hey Stefano. The 3X applies to the weekly limit, while the 5h limit remains unchanged on Plus. On Pro plans, there is no 5h limit.",
+  "media": [],
+  "created_at": "2026-12-13T18:16:35+00:00",
+  "in_reply_to": "2132121329201782910",
+  "url": "https://x.com/thsottiaux/status/2132177882277662828",
+  "likes": 78,
+  "replies": 23,
+  "priority": 1,
+  "tags": [
+   "Codex",
+   "weekly limit",
+   "Plus",
+   "Pro"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "Hey @thsottiaux if the 3X is permanent, why are Plus users still hitting the limit after a few prompts on Medium?",
+  "zh": "Codex 的 3 倍额度适用于周限额，Plus 的 5 小时限额不变，Pro 没有该限额。"
+ },
+ {
   "id": "2131982894872789205",
   "handle": "thsottiaux",
   "kind": "tweet",
