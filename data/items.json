@@ -1,5 +1,52 @@
 [
  {
+  "id": "2132238759802675613",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Ended up handing out 600 codes. Here is a small recap of what happened.",
+  "media": [
+   {
+    "url": "https://pbs.twimg.com/media/HZc7ortbsAAKmyO.png",
+    "type": "photo",
+    "w": 1800,
+    "h": 1800
+   },
+   {
+    "url": "https://pbs.twimg.com/media/HZc7vLQa0AA4qf3.png",
+    "type": "photo",
+    "w": 1800,
+    "h": 1800
+   },
+   {
+    "url": "https://pbs.twimg.com/media/HZc7wdfaQAAyoPO.jpg",
+    "type": "photo",
+    "w": 1800,
+    "h": 1800
+   },
+   {
+    "url": "https://pbs.twimg.com/media/HZc7xYybIAABJUf.jpg",
+    "type": "photo",
+    "w": 1800,
+    "h": 1800
+   }
+  ],
+  "created_at": "2026-12-13T22:18:30+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2132238759802675613",
+  "likes": 412,
+  "replies": 232,
+  "priority": 1,
+  "tags": [
+   "codes",
+   "recap"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "已发放600个兑换码，并回顾了活动情况。"
+ },
+ {
   "id": "2132177882277662828",
   "handle": "thsottiaux",
   "kind": "reply",
