@@ -100,7 +100,7 @@
     const name = PRODUCT_NAME[product] || product;
     if (!st || livePhase(st) === "idle") {
       const hist = last && last.event_at
-        ? `上次重置：${stamp(last.event_at)} 完成`
+        ? `上次重置：${stamp(last.event_at)}${last.confirmed === false ? "（按预告，未确认）" : " 完成"}`
         : "最近没有重置动态";
       return `
         <div class="reset reset--idle">

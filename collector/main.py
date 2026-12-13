@@ -163,7 +163,7 @@ async def run() -> int:
         "llm_enabled": cfg.llm_enabled,
         "heartbeat_minutes": cfg.heartbeat_minutes,
         "resets": reset_mod.fold(items),
-        "resets_last": reset_mod.last_done(items),
+        "resets_last": reset_mod.last_reset(items),
     }
 
     store.save_items(items, cfg.max_items)

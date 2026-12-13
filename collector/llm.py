@@ -14,7 +14,7 @@ import httpx
 
 from . import config as cfg_mod
 
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 
 SYSTEM = """你是给一位订阅了 Codex 和 Antigravity 的工程师做信息过滤的助手。
 给你一条 X 上的帖子（回复会附带被回复的原文），作者是这两个产品的负责人。
@@ -42,6 +42,13 @@ reset：只有当作者明确谈到**额度 / 配额 / 用量上限的重置、�
 规则：
 - 只输出 JSON，不要代码块，不要解释。
 - zh 不超过 40 个汉字，说清「发生了什么、对我有什么影响」。
+- 判定捷径（重要）：句子里出现 reset / resets 且是完成态（landed / hit / is in / is live /
+  went through / applied / done），即使整条推文主要在庆祝发布、讲别的事情，也必须标 done。
+- 示例：
+  "Happy GPT-6.3 Astra day. Reset landed." → {"product":"codex","phase":"done","at":null}
+  "3X usage means the resets hit 3X harder. Reset lands by 8pm PST." → announce（at 按 posted_at 推算）
+  "Speeds are back within target. Go wild." → reset = null（讲的是速度，不是额度）
+  "Banked reset is online" → {"product":"codex","phase":"done","at":null}
 - 如果一条推文既宣布"刚刚完成了一次重置"，又说"明天再重置一次"，phase 取 announce（未来那次更有用）。
 - 拿不准时 priority 给 1，reset 给 null。
 """
@@ -183,8 +190,11 @@ def refine(items: list[dict], cfg) -> dict:
                 stats["calls"] += 1
 
             item["priority"] = verdict["priority"]
+            # 重新判定时要能覆盖旧结论（包括判成"不是重置"的情况）
             if verdict.get("reset"):
                 item["reset"] = verdict["reset"]
+            else:
+                item.pop("reset", None)
             if verdict.get("zh"):
                 item["zh"] = verdict["zh"]
             if verdict.get("tags"):

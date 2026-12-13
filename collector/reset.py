@@ -54,27 +54,45 @@ def _view(state: dict, now: datetime) -> dict:
     return state
 
 
-def last_done(items: list[dict], now: datetime | None = None) -> dict:
-    """不管过期与否，最近一次"完成"事件——面板空着时用来交代上下文。"""
+def last_reset(items: list[dict], now: datetime | None = None) -> dict:
+    """最近一次重置，供"目前没有进行中的事件"时交代上下文。
+
+    两种来源：
+    - 明确的完成推文 → confirmed=True
+    - 预告时间已过、但一直没人确认 → confirmed=False（按预告算作已发生）
+    """
     now = now or datetime.now(timezone.utc)
     best: dict[str, dict] = {}
     for it in items:
         reset = it.get("reset")
-        if not isinstance(reset, dict) or reset.get("phase") != "done":
+        if not isinstance(reset, dict):
             continue
-        product = reset.get("product")
-        ts = parse_ts(it.get("created_at"))
-        if product not in PRODUCTS or ts is None or ts > now + timedelta(minutes=5):
+        product, phase = reset.get("product"), reset.get("phase")
+        if product not in PRODUCTS:
+            continue
+
+        if phase == "done":
+            ts, confirmed = parse_ts(it.get("created_at")), True
+        elif phase == "announce":
+            at = parse_ts(reset.get("at"))
+            # 预告时间还没到 → 不算"最近一次重置"
+            ts, confirmed = (at, False) if at is not None and at <= now else (None, False)
+        else:
+            continue
+
+        if ts is None or ts > now + timedelta(minutes=5):
             continue
         prev = best.get(product)
         if prev is None or ts > prev["_ts"]:
             best[product] = {
-                "event_at": it.get("created_at"),
+                "event_at": ts.isoformat(),
+                "confirmed": confirmed,
                 "zh": it.get("zh"),
                 "url": it.get("url"),
                 "_ts": ts,
             }
-    out = {}
+
+    out: dict[str, dict | None] = {}
     for product in PRODUCTS:
         entry = best.get(product)
         if entry:
