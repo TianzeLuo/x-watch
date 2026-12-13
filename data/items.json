@@ -1,5 +1,29 @@
 [
  {
+  "id": "2131982894872789205",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "If you have FOMO and feel that you are on the wrong subscription, then DM me and will gift you a free month of Pro 100 to try out GPT-6.3 Astra.\n\nI have 500 codes to hand out.",
+  "media": [],
+  "created_at": "2026-12-13T05:21:47+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2131982894872789205",
+  "likes": 2839,
+  "replies": 2147,
+  "priority": 1,
+  "tags": [
+   "GPT-6.3 Astra",
+   "Pro 100",
+   "free month",
+   "promo codes"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "可私信领取 Pro 100 免费月卡，试用 GPT-6.3 Astra；共发放 500 个兑换码。"
+ },
+ {
   "id": "2131850404975788448",
   "handle": "thsottiaux",
   "kind": "reply",
