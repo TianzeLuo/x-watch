@@ -1,5 +1,29 @@
 [
  {
+  "id": "2132540379354513494",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "Rolling out to Pro today, and Plus and Business over the next few days.",
+  "media": [],
+  "created_at": "2026-12-14T18:17:01+00:00",
+  "in_reply_to": "2132540349994438860",
+  "url": "https://x.com/thsottiaux/status/2132540379354513494",
+  "likes": 187,
+  "replies": 58,
+  "priority": 0,
+  "tags": [
+   "GPT-6.3 Astra",
+   "Chat",
+   "rollout"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "This week, Chat and Work are coming together. Thank you to everyone who tried this early and sent us feedback. What should we simplify next?\n\nThis also means that GPT-6.3 Astra is coming to chat!",
+  "zh": "GPT-6.3 Astra 开始向 Pro 推出，Plus 和 Business 用户未来几天陆续可用。"
+ },
+ {
   "id": "2132530497482105195",
   "handle": "_mohansolo",
   "kind": "reply",
