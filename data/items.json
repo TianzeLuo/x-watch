@@ -1,5 +1,30 @@
 [
  {
+  "id": "2132596901283504283",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@signulll Fixed today with chat &amp; work merging",
+  "media": [],
+  "created_at": "2026-12-14T22:01:37+00:00",
+  "in_reply_to": "2132338915705344093",
+  "url": "https://x.com/thsottiaux/status/2132596901283504283",
+  "likes": 139,
+  "replies": 41,
+  "priority": 1,
+  "tags": [
+   "Codex",
+   "bug fix",
+   "chat",
+   "work"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "a product still so complex that even a former longtime employee struggles to figure out how to use it.\n\ni realize ppl are working to fix it but i find it to be an interesting cultural moment. it’s an interesting sign of the divergence.",
+  "zh": "Codex 的聊天与工作区合并问题今日已修复，使用体验有所改善。"
+ },
+ {
   "id": "2132558049995010532",
   "handle": "thsottiaux",
   "kind": "reply",
