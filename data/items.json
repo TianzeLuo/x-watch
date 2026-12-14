@@ -1,5 +1,29 @@
 [
  {
+  "id": "2132530497482105195",
+  "handle": "_mohansolo",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@NullNekoAI Sorry for this! We should have a fix out in the next release going out in the next day.",
+  "media": [],
+  "created_at": "2026-12-14T17:37:45+00:00",
+  "in_reply_to": "2132012141607829886",
+  "url": "https://x.com/_mohansolo/status/2132530497482105195",
+  "likes": 28,
+  "replies": 6,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "SSD",
+   "bug fix"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "context": "Google Antigravity's SSD-burning bug from 2.36/2.37 is still live in yesterday's 2.40.0 build.\n\nJust ran a quick test on Windows: spin up a 200 KB background task printing 8 bytes a second, and language_server.exe blasts ~388 KB/s of write I/O every single tick. Instead of appending, LogProgress rewrites the entire log file from scratch whenever a single byte changes.\n\nThat's how one runaway backg",
+  "zh": "官方确认 SSD 写入异常待修复，预计一天内随下一版推出修复。"
+ },
+ {
   "id": "2132238759802675613",
   "handle": "thsottiaux",
   "kind": "tweet",
