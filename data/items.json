@@ -1,5 +1,28 @@
 [
  {
+  "id": "2132548537225527550",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@Bluethenics Instant is unlimited",
+  "media": [],
+  "created_at": "2026-12-14T18:49:26+00:00",
+  "in_reply_to": "2132541341792141793",
+  "url": "https://x.com/thsottiaux/status/2132548537225527550",
+  "likes": 10,
+  "replies": 16,
+  "priority": 1,
+  "tags": [
+   "Instant",
+   "unlimited usage"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux We loved the unlimited usage on the chats tho.",
+  "zh": "Instant 模式用量不限，使用时无需担心额度。"
+ },
+ {
   "id": "2132540379354513494",
   "handle": "thsottiaux",
   "kind": "reply",
