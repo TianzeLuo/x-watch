@@ -1,5 +1,30 @@
 [
  {
+  "id": "2132558049995010532",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "Available on all Pro &amp; Business 100 plans. Will give some access to plus plans over holidays. It's quite compute intensive!\n\nStarting on MacOS, with Windows to follow.",
+  "media": [],
+  "created_at": "2026-12-14T19:27:14+00:00",
+  "in_reply_to": "2132557034906361913",
+  "url": "https://x.com/thsottiaux/status/2132558049995010532",
+  "likes": 821,
+  "replies": 158,
+  "priority": 1,
+  "tags": [
+   "Skydive",
+   "Codex",
+   "availability",
+   "macOS"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "Skydive",
+  "zh": "Skydive 已面向 Pro 和 Business 100 计划开放，假期将向部分 Plus 用户开放；先支持 macOS，Windows 随后推出。"
+ },
+ {
   "id": "2132548537225527550",
   "handle": "thsottiaux",
   "kind": "reply",
