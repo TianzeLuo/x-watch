@@ -1,5 +1,28 @@
 [
  {
+  "id": "2132978458607411581",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Lots of teams have been waiting to use Antigravity with their Workspace accounts.\n\nStarting today, Google Workspace accounts can use Antigravity with no Google Cloud setup needed 🚀\n\nAdmins can get teams going in minutes with a Gemini Team plan or pay-as-you-go, and we have plenty more team features coming soon 👀",
+  "media": [],
+  "created_at": "2026-12-15T23:17:48+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2132978458607411581",
+  "likes": 114,
+  "replies": 25,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "Google Workspace",
+   "Gemini Team"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "zh": "Google Workspace 账号现可免配置 Google Cloud 使用 Antigravity。"
+ },
+ {
   "id": "2132740550780686522",
   "handle": "_mohansolo",
   "kind": "tweet",
