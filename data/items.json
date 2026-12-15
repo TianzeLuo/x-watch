@@ -1,5 +1,29 @@
 [
  {
+  "id": "2132740550780686522",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Cut a release today (2.41.0) that fixes excessive background disk writes. Thanks for catching this!\n\nMore to come very soon 👀",
+  "media": [],
+  "created_at": "2026-12-15T07:32:26+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2132740550780686522",
+  "likes": 286,
+  "replies": 67,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "release",
+   "disk writes",
+   "bug fix"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "zh": "Antigravity 2.41.0 修复后台磁盘写入过多，建议稍后更新。"
+ },
+ {
   "id": "2132596901283504283",
   "handle": "thsottiaux",
   "kind": "reply",
