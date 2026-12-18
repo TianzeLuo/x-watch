@@ -1,5 +1,29 @@
 [
  {
+  "id": "2134009075126161575",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Live video and audio rolling out to ChatGPT across all paid plans. It's also a big upgrade in quality of voice and intelligence. Future is now.",
+  "media": [],
+  "created_at": "2026-12-18T19:33:06+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2134009075126161575",
+  "likes": 765,
+  "replies": 211,
+  "priority": 1,
+  "tags": [
+   "ChatGPT",
+   "live video",
+   "audio",
+   "voice"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "ChatGPT 向所有付费方案推出实时视频与音频，并大幅提升语音质量和智能表现。"
+ },
+ {
   "id": "2133984622380032035",
   "handle": "_mohansolo",
   "kind": "reply",
