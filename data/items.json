@@ -1,5 +1,28 @@
 [
  {
+  "id": "2133984622380032035",
+  "handle": "_mohansolo",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@avgrocketman Rolling out as we speak, got a bit too excited 🙂",
+  "media": [],
+  "created_at": "2026-12-18T17:55:56+00:00",
+  "in_reply_to": "2133982186823127315",
+  "url": "https://x.com/_mohansolo/status/2133984622380032035",
+  "likes": 53,
+  "replies": 8,
+  "priority": 1,
+  "tags": [
+   "rollout",
+   "feature"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "context": "@_mohansolo cant seem to select it https://t.co/VKDMymwcXV",
+  "zh": "新功能正在逐步推出，稍后可尝试选择。"
+ },
+ {
   "id": "2133981701261189459",
   "handle": "_mohansolo",
   "kind": "tweet",
