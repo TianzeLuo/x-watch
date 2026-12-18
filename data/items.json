@@ -1,5 +1,29 @@
 [
  {
+  "id": "2133729176876458262",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "It’s been a big week for teams using Antigravity through Workspace. Welcome everyone!\n\nWe also just shipped a pretty nice release. Beyond adding many capabilities like live voice to remote, we’ve fixed a big pain point - the local app now shows remote control sessions!",
+  "media": [],
+  "created_at": "2026-12-18T01:00:53+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2133729176876458262",
+  "likes": 269,
+  "replies": 73,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "Workspace",
+   "remote control",
+   "live voice"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "zh": "Antigravity 发布新版本，新增远程语音等能力，本地应用现可显示远程控制会话。"
+ },
+ {
   "id": "2132978458607411581",
   "handle": "_mohansolo",
   "kind": "tweet",
