@@ -1,5 +1,36 @@
 [
  {
+  "id": "2133981701261189459",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Gemini Helium is now available in Antigravity across all tiers. It performs well on evals for its model class.\n\nMore importantly, in AGY, the model consumes up to 30% less quota per task and has a 40% lower cancellation rate than Hydrogen.\n\nThis is a big update, you should see a nice improvement on Orchestrator using Neon with Helium on both quota and quality!",
+  "media": [
+   {
+    "url": "https://pbs.twimg.com/media/HZ1rn22a0AAhssX.png",
+    "type": "photo",
+    "w": 1920,
+    "h": 1063
+   }
+  ],
+  "created_at": "2026-12-18T17:44:19+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2133981701261189459",
+  "likes": 404,
+  "replies": 105,
+  "priority": 0,
+  "tags": [
+   "Gemini Helium",
+   "Antigravity",
+   "quota",
+   "Orchestrator"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "zh": "Antigravity全档位上线Gemini Helium，任务额度消耗最多降低30%。"
+ },
+ {
   "id": "2133729176876458262",
   "handle": "_mohansolo",
   "kind": "tweet",
