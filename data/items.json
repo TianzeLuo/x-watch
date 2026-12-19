@@ -1,5 +1,34 @@
 [
  {
+  "id": "2134162240869916889",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra.",
+  "media": [],
+  "created_at": "2026-12-19T05:41:43+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2134162240869916889",
+  "likes": 1792,
+  "replies": 436,
+  "priority": 0,
+  "tags": [
+   "reset",
+   "quota",
+   "Codex",
+   "GPT-6.3 Astra"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": "2026-12-20T00:00:00Z"
+  },
+  "zh": "额度重置预计明天太平洋时间下午4点完成，关注 Codex 配额恢复。"
+ },
+ {
   "id": "2134009075126161575",
   "handle": "thsottiaux",
   "kind": "tweet",
