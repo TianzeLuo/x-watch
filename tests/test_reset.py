@@ -71,6 +71,12 @@ class ResetFoldTest(unittest.TestCase):
         # 预告时间过去 24 小时仍无确认 → 作废
         self.assertIsNone(fold(items, at("2026-12-03T01:00:00"))["codex"])
 
+    def test_announce_without_time_is_announce_state(self):
+        items = [item("2026-12-01T06:13:00+00:00", product="codex", phase="announce")]
+        got = fold(items, at("2026-12-01T12:00:00"))["codex"]
+        self.assertEqual(got["phase"], "announce")
+        self.assertIsNone(got["at"])
+
     def test_announce_without_time_expires_in_a_day(self):
         items = [item("2026-12-01T06:13:00+00:00", product="codex", phase="announce")]
         self.assertEqual(fold(items, at("2026-12-01T20:00:00"))["codex"]["phase_view"], "announce")
@@ -120,6 +126,18 @@ class ResetFoldTest(unittest.TestCase):
 
 
 class LastResetTest(unittest.TestCase):
+    def test_early_confirmation_resolves_the_announce(self):
+        """预告写 12/20 00:00，但确认 12/19 22:21 就发了：应记为已确认，而不是"未确认"。"""
+        items = [
+            item("2026-12-19T05:41:00+00:00", product="codex", phase="announce",
+                 at="2026-12-20T00:00:00+00:00", tid="a"),
+            item("2026-12-19T22:21:00+00:00", product="codex", phase="done", tid="b"),
+        ]
+        got = last_reset(items, at("2026-12-20T03:00:00"))["codex"]
+        self.assertTrue(got["confirmed"])
+        self.assertEqual(got["url"], "https://x.com/i/status/b")
+        self.assertEqual(got["event_at"][:16], "2026-12-19T22:21")
+
     def test_future_announce_is_not_a_reset_yet(self):
         items = [item("2026-12-11T21:00:00+00:00", product="codex", phase="announce",
                       at="2026-12-12T04:00:00+00:00")]

@@ -93,6 +93,10 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 | 完成之后又预告下一次 | 回到预告中（新一轮） |
 | 预告时间过去 24 小时仍无确认 | 作废，避免一直挂着过期预告 |
 
+确认语句常常根本不含 reset 这个词（"Back to 100%."、"Reset landed."），
+所以只要某个产品有"预告过、还没确认"的重置，该账号在预告之后发的每条推文都会强制送 LLM 判断
+（并在请求里带上 `pending_reset` 提示），不再被规则直接丢掉。
+
 这些边界在浏览器里也按当前时间实时修正，不用等下一轮采集。规则在 `collector/reset.py`，测试在 `tests/test_reset.py`。
 没有 LLM 时用关键词兜底（`collector/grade.py` 的 `reset_hint`），能识别产品但推不出具体时间。
 

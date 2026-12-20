@@ -59,10 +59,15 @@ def last_reset(items: list[dict], now: datetime | None = None) -> dict:
 
     两种来源：
     - 明确的完成推文 → confirmed=True
-    - 预告时间已过、但一直没人确认 → confirmed=False（按预告算作已发生）
+    - 预告时间已过、但之后一直没有完成推文 → confirmed=False（按预告算作已发生）
+
+    注意：确认推文可能比预告里写的时刻还早（"by 4pm PST" 结果提前了），
+    所以只要某个预告发出之后已经出现了完成推文，这个预告就算已兑现，不再当成"未确认"。
     """
     now = now or datetime.now(timezone.utc)
-    best: dict[str, dict] = {}
+    done_best: dict[str, tuple[datetime, dict]] = {}
+    announes: dict[str, list[tuple[datetime, datetime, dict]]] = {}
+
     for it in items:
         reset = it.get("reset")
         if not isinstance(reset, dict):
@@ -70,34 +75,48 @@ def last_reset(items: list[dict], now: datetime | None = None) -> dict:
         product, phase = reset.get("product"), reset.get("phase")
         if product not in PRODUCTS:
             continue
+        created = parse_ts(it.get("created_at"))
+        if created is None or created > now + timedelta(minutes=5):
+            continue
 
         if phase == "done":
-            ts, confirmed = parse_ts(it.get("created_at")), True
+            prev = done_best.get(product)
+            if prev is None or created > prev[0]:
+                done_best[product] = (created, it)
         elif phase == "announce":
             at = parse_ts(reset.get("at"))
-            # 预告时间还没到 → 不算"最近一次重置"
-            ts, confirmed = (at, False) if at is not None and at <= now else (None, False)
-        else:
-            continue
-
-        if ts is None or ts > now + timedelta(minutes=5):
-            continue
-        prev = best.get(product)
-        if prev is None or ts > prev["_ts"]:
-            best[product] = {
-                "event_at": ts.isoformat(),
-                "confirmed": confirmed,
-                "zh": it.get("zh"),
-                "url": it.get("url"),
-                "_ts": ts,
-            }
+            if at is not None and at <= now:
+                announes.setdefault(product, []).append((at, created, it))
 
     out: dict[str, dict | None] = {}
     for product in PRODUCTS:
-        entry = best.get(product)
-        if entry:
-            entry.pop("_ts", None)
-        out[product] = entry
+        done = done_best.get(product)
+        done_ts = done[0] if done else None
+
+        # 只保留"在最后一次完成之后发出"的预告，它们才算还没确认的新一轮
+        fresh = [
+            entry for entry in announes.get(product, [])
+            if done_ts is None or entry[1] > done_ts
+        ]
+
+        if fresh:
+            at, created, it = max(fresh, key=lambda e: e[0])
+            out[product] = {
+                "event_at": at.isoformat(),
+                "confirmed": False,
+                "zh": it.get("zh"),
+                "url": it.get("url"),
+            }
+        elif done:
+            it = done[1]
+            out[product] = {
+                "event_at": done_ts.isoformat(),
+                "confirmed": True,
+                "zh": it.get("zh"),
+                "url": it.get("url"),
+            }
+        else:
+            out[product] = None
     return out
 
 

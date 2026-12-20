@@ -96,12 +96,32 @@ async def run() -> int:
         counts["fetched"] = len(rows)
         counts["new"] = len(fresh)
 
+        # 有"预告过、还没确认"的重置时，该账号这个时间点之后的推文一律送 LLM，
+        # 因为确认语句经常根本不含 reset 这个词（例如 "Back to 100%."）
+        pending_at: dict[str, str] = {}
+        pending_since: dict[str, str] = {}
+        for product, state_row in reset_mod.fold(items).items():
+            # 有预告就算"待确认"，哪怕没写具体时间
+            if state_row and state_row.get("phase") == "announce":
+                pending_at[product] = state_row.get("at") or "unknown"
+                pending_since[product] = state_row.get("event_at") or ""
+
         for row in fresh:
             verdict = grade_mod.grade(row["text"], row["kind"], row.get("retweet", False))
             row.update(verdict)
             row["backfill"] = first_run
             row["name"] = profiles.get(row["handle"], {}).get("name", row["handle"])
-            if verdict["priority"] == 2:
+            product = reset_mod.HANDLE_PRODUCT.get(row["handle"])
+            if (
+                verdict["priority"] == 2
+                and not row.get("retweet")
+                and product in pending_at
+                and (row.get("created_at") or "") >= pending_since[product]
+            ):
+                row["priority"] = 1          # 先别丢，交给 LLM 判断是不是重置确认
+                row["reset_probe"] = True
+                row["pending_reset"] = pending_at[product]
+            if row["priority"] == 2:
                 counts["dropped"] += 1
                 if "retweet" in verdict["tags"]:
                     counts["retweets"] += 1
@@ -124,7 +144,11 @@ async def run() -> int:
         stats = llm.refine(keep, cfg)
         counts["llm_calls"] = stats["calls"]
         counts["llm_degraded"] = stats["degraded"]
-        keep = [r for r in keep if r["priority"] < 2]
+        # 带着重置事件的条目哪怕被判成 P2 也要留下，面板要用
+        keep = [r for r in keep if r["priority"] < 2 or r.get("reset")]
+        for row in keep:
+            row.pop("reset_probe", None)
+            row.pop("pending_reset", None)
 
         # LLM 没给重置信息时，用规则兜一层
         for row in keep:
