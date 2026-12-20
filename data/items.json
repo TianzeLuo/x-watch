@@ -1,5 +1,33 @@
 [
  {
+  "id": "2134413765903069224",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Back to 100%. What will you do this weekend?",
+  "media": [],
+  "created_at": "2026-12-19T22:21:11+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2134413765903069224",
+  "likes": 8432,
+  "replies": 2257,
+  "priority": 0,
+  "tags": [
+   "usage",
+   "quota",
+   "reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "额度已恢复到 100%，可以继续使用。"
+ },
+ {
   "id": "2134162240869916889",
   "handle": "thsottiaux",
   "kind": "tweet",
