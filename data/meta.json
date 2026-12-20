@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-20T19:21:44+00:00",
- "last_run": "2026-12-20T19:21:44+00:00",
+ "generated_at": "2026-12-20T22:21:56+00:00",
+ "last_run": "2026-12-20T22:21:56+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -28,17 +28,7 @@
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
-  "codex": {
-   "phase": "done",
-   "at": null,
-   "event_at": "2026-12-19T22:21:11+00:00",
-   "zh": "额度已恢复到 100%，可以继续使用。",
-   "text": "Back to 100%. What will you do this weekend?",
-   "url": "https://x.com/thsottiaux/status/2134413765903069224",
-   "handle": "thsottiaux",
-   "product": "codex",
-   "phase_view": "done"
-  },
+  "codex": null,
   "antigravity": null
  },
  "resets_last": {
