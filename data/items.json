@@ -1,5 +1,30 @@
 [
  {
+  "id": "2134922280706945312",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@Justrandomsfuff No. But we did become really really good at infrastructure and optimization our compute fleet. Model reasoning efforts or capabilities are not changed post-launch.",
+  "media": [],
+  "created_at": "2026-12-21T08:01:51+00:00",
+  "in_reply_to": "2134916747358802319",
+  "url": "https://x.com/thsottiaux/status/2134922280706945312",
+  "likes": 216,
+  "replies": 48,
+  "priority": 1,
+  "tags": [
+   "Codex",
+   "GPT-6.3 Astra",
+   "infrastructure",
+   "optimization"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux You nerfed 6.3astra don't you？",
+  "zh": "澄清 6.3 Astra 上线后未削弱推理能力，只优化了算力基础设施。"
+ },
+ {
   "id": "2134916389551132815",
   "handle": "thsottiaux",
   "kind": "tweet",
