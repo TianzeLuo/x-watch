@@ -1,5 +1,28 @@
 [
  {
+  "id": "2134916389551132815",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "I’ve never seen demand grow as fast as it has for GPT-6.3 Astra. The infra teams are pulling off miracles to keep everything stable.\n\nI’ll share some graphs and stats later, but in a single week we added roughly as much TPM as all of ChatGPT was handling last July..",
+  "media": [],
+  "created_at": "2026-12-21T07:38:26+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2134916389551132815",
+  "likes": 1935,
+  "replies": 626,
+  "priority": 1,
+  "tags": [
+   "GPT-6.3 Astra",
+   "infrastructure",
+   "TPM"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "GPT-6.3 Astra需求激增，团队一周新增约相当于去年7月ChatGPT总量的TPM以维持稳定。"
+ },
+ {
   "id": "2134413765903069224",
   "handle": "thsottiaux",
   "kind": "tweet",
