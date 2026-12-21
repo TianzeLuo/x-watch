@@ -1,5 +1,28 @@
 [
  {
+  "id": "2135116346262430156",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Big day for cyber defenders. We're bringing new frontier capabilities to Daybreak Blue &amp; Red.",
+  "media": [],
+  "created_at": "2026-12-21T20:53:00+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2135116346262430156",
+  "likes": 1444,
+  "replies": 238,
+  "priority": 1,
+  "tags": [
+   "Daybreak",
+   "cybersecurity",
+   "new capabilities"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "Daybreak Blue 和 Red 将迎来前沿能力，网络防御者将获得新工具。"
+ },
+ {
   "id": "2135072489416048738",
   "handle": "_mohansolo",
   "kind": "tweet",
