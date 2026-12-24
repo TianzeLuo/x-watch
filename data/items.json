@@ -1,5 +1,27 @@
 [
  {
+  "id": "2135894450614550969",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Sound on. You can now generate sound for all your animation work, game dev, podcasts, videos, ... or just for fun (generating one for my reset button right now). Things were weirdly silent before.",
+  "media": [],
+  "created_at": "2026-12-24T00:24:54+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2135894450614550969",
+  "likes": 6577,
+  "replies": 1140,
+  "priority": 1,
+  "tags": [
+   "sound generation",
+   "creative tools"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "现在可以为动画、游戏、播客和视频生成声音，拓展创作用途。"
+ },
+ {
   "id": "2135243751832363451",
   "handle": "thsottiaux",
   "kind": "tweet",
