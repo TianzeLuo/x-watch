@@ -1,5 +1,34 @@
 [
  {
+  "id": "2136233307503525904",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Santa is in town with gifts, resetting Gemini quota on Antigravity🎅\n\nWe’ve changed the reset system so your weekly refresh time is unchanged. So if your quota was supposed to reset in a couple days, it still will.\n\nResets should only be positive 🙂\n\nHappy holidays everyone ❤️",
+  "media": [],
+  "created_at": "2026-12-24T22:51:24+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2136233307503525904",
+  "likes": 37,
+  "replies": 1,
+  "priority": 0,
+  "tags": [
+   "Antigravity",
+   "Gemini",
+   "quota",
+   "reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "reset": {
+   "product": "antigravity",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Antigravity 正在重置 Gemini 配额，周度刷新时间保持不变。"
+ },
+ {
   "id": "2136201502851207356",
   "handle": "_mohansolo",
   "kind": "reply",
