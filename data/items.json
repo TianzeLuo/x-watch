@@ -1,5 +1,30 @@
 [
  {
+  "id": "2136201502851207356",
+  "handle": "_mohansolo",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@beffjezos @antigravity @OfficialLoganK You should be able to transition to paygo once you finish quota and you can prepay for them. DM?",
+  "media": [],
+  "created_at": "2026-12-24T20:45:01+00:00",
+  "in_reply_to": "2136026906646450471",
+  "url": "https://x.com/_mohansolo/status/2136201502851207356",
+  "likes": 3,
+  "replies": 0,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "quota",
+   "pay-as-you-go",
+   "prepay"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "context": "The new Gemini Team Premium onboarding for @antigravity is nice but I need a way to seamless transition to API credits / costs when out of quota\n\ncc @OfficialLoganK @_mohansolo I'm trying to tokenmaxx over here pls halp",
+  "zh": "Antigravity 用量耗尽后可切换按量付费并预购额度，避免中断使用。"
+ },
+ {
   "id": "2135894450614550969",
   "handle": "thsottiaux",
   "kind": "tweet",
