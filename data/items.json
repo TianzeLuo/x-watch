@@ -1,5 +1,33 @@
 [
  {
+  "id": "2136547424890200433",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "Reset lands before 1pm PST today. Hope you have a fabulous day.",
+  "media": [],
+  "created_at": "2026-12-25T19:39:35+00:00",
+  "in_reply_to": "2136546208084885541",
+  "url": "https://x.com/thsottiaux/status/2136547424890200433",
+  "likes": 1338,
+  "replies": 278,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "usage reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "Merry Christmas",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": "2026-12-25T21:00:00Z"
+  },
+  "zh": "Codex 额度预计今天太平洋时间下午1点前重置，近期可恢复使用。"
+ },
+ {
   "id": "2136233307503525904",
   "handle": "_mohansolo",
   "kind": "tweet",
