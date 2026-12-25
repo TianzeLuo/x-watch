@@ -1,5 +1,33 @@
 [
  {
+  "id": "2136595292728484104",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
+  "media": [],
+  "created_at": "2026-12-25T22:49:48+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2136595292728484104",
+  "likes": 559,
+  "replies": 142,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "quota",
+   "reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": "2026-12-27T00:00:00Z"
+  },
+  "zh": "第二次额度重置预计太平洋时间明天下午4点前完成。"
+ },
+ {
   "id": "2136547424890200433",
   "handle": "thsottiaux",
   "kind": "reply",

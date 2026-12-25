@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-25T19:51:57+00:00",
- "last_run": "2026-12-25T19:51:57+00:00",
+ "generated_at": "2026-12-25T22:51:55+00:00",
+ "last_run": "2026-12-25T22:51:55+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -16,47 +16,37 @@
  ],
  "counts": {
   "fetched": 74,
-  "new": 3,
+  "new": 1,
   "kept": 1,
-  "dropped": 2,
+  "dropped": 0,
   "retweets": 0,
-  "context": 1,
+  "context": 0,
   "llm_calls": 1,
   "llm_degraded": 0
  },
- "total_items": 58,
+ "total_items": 59,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
   "codex": {
    "phase": "announce",
-   "at": "2026-12-25T21:00:00Z",
-   "event_at": "2026-12-25T19:39:35+00:00",
-   "zh": "Codex 额度预计今天太平洋时间下午1点前重置，近期可恢复使用。",
-   "text": "Reset lands before 1pm PST today. Hope you have a fabulous day.",
-   "url": "https://x.com/thsottiaux/status/2136547424890200433",
+   "at": "2026-12-27T00:00:00Z",
+   "event_at": "2026-12-25T22:49:48+00:00",
+   "zh": "第二次额度重置预计太平洋时间明天下午4点前完成。",
+   "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
+   "url": "https://x.com/thsottiaux/status/2136595292728484104",
    "handle": "thsottiaux",
    "product": "codex",
    "phase_view": "announce"
   },
-  "antigravity": {
-   "phase": "done",
-   "at": null,
-   "event_at": "2026-12-24T22:51:24+00:00",
-   "zh": "Antigravity 正在重置 Gemini 配额，周度刷新时间保持不变。",
-   "text": "Santa is in town with gifts, resetting Gemini quota on Antigravity🎅\n\nWe’ve changed the reset system so your weekly refresh time is unchanged. So if your quota was supposed to reset in a couple days, it still will.\n\nResets should only be positive 🙂\n\nHappy holidays everyone ❤️",
-   "url": "https://x.com/_mohansolo/status/2136233307503525904",
-   "handle": "_mohansolo",
-   "product": "antigravity",
-   "phase_view": "done"
-  }
+  "antigravity": null
  },
  "resets_last": {
   "codex": {
-   "event_at": "2026-12-19T22:21:11+00:00",
-   "confirmed": true,
-   "zh": "额度已恢复到 100%，可以继续使用。",
-   "url": "https://x.com/thsottiaux/status/2134413765903069224"
+   "event_at": "2026-12-25T21:00:00+00:00",
+   "confirmed": false,
+   "zh": "Codex 额度预计今天太平洋时间下午1点前重置，近期可恢复使用。",
+   "url": "https://x.com/thsottiaux/status/2136547424890200433"
   },
   "antigravity": {
    "event_at": "2026-12-24T22:51:24+00:00",
