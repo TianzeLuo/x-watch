@@ -1,5 +1,55 @@
 [
  {
+  "id": "2136950577896870018",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "Give it 15 mins, should be all set",
+  "media": [],
+  "created_at": "2026-12-26T22:21:35+00:00",
+  "in_reply_to": "2136950463580999714",
+  "url": "https://x.com/thsottiaux/status/2136950577896870018",
+  "likes": 16,
+  "replies": 0,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "quota",
+   "reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "It is time",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": "2026-12-26T22:00:00Z"
+  },
+  "zh": "Codex 额度预计 15 分钟后恢复，稍等即可。"
+ },
+ {
+  "id": "2136950463580999714",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "It is time",
+  "media": [],
+  "created_at": "2026-12-26T22:21:07+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2136950463580999714",
+  "likes": 363,
+  "replies": 133,
+  "priority": 1,
+  "tags": [
+   "ambiguous"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "作者称“是时候了”，但未明确说明具体事项。"
+ },
+ {
   "id": "2136595292728484104",
   "handle": "thsottiaux",
   "kind": "tweet",

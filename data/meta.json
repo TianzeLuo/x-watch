@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-26T20:52:03+00:00",
- "last_run": "2026-12-26T20:52:03+00:00",
+ "generated_at": "2026-12-26T22:22:04+00:00",
+ "last_run": "2026-12-26T22:22:04+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -15,38 +15,38 @@
   }
  ],
  "counts": {
-  "fetched": 73,
-  "new": 1,
-  "kept": 0,
-  "dropped": 1,
+  "fetched": 72,
+  "new": 2,
+  "kept": 2,
+  "dropped": 0,
   "retweets": 0,
-  "context": 0,
-  "llm_calls": 0,
+  "context": 1,
+  "llm_calls": 2,
   "llm_degraded": 0
  },
- "total_items": 59,
+ "total_items": 61,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
   "codex": {
    "phase": "announce",
-   "at": "2026-12-27T00:00:00Z",
-   "event_at": "2026-12-25T22:49:48+00:00",
-   "zh": "第二次额度重置预计太平洋时间明天下午4点前完成。",
-   "text": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
-   "url": "https://x.com/thsottiaux/status/2136595292728484104",
+   "at": "2026-12-26T22:00:00Z",
+   "event_at": "2026-12-26T22:21:35+00:00",
+   "zh": "Codex 额度预计 15 分钟后恢复，稍等即可。",
+   "text": "Give it 15 mins, should be all set",
+   "url": "https://x.com/thsottiaux/status/2136950577896870018",
    "handle": "thsottiaux",
    "product": "codex",
-   "phase_view": "announce"
+   "phase_view": "due"
   },
   "antigravity": null
  },
  "resets_last": {
   "codex": {
-   "event_at": "2026-12-25T21:00:00+00:00",
+   "event_at": "2026-12-26T22:00:00+00:00",
    "confirmed": false,
-   "zh": "Codex 额度预计今天太平洋时间下午1点前重置，近期可恢复使用。",
-   "url": "https://x.com/thsottiaux/status/2136547424890200433"
+   "zh": "Codex 额度预计 15 分钟后恢复，稍等即可。",
+   "url": "https://x.com/thsottiaux/status/2136950577896870018"
   },
   "antigravity": {
    "event_at": "2026-12-24T22:51:24+00:00",
