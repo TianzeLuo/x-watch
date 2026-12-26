@@ -1,5 +1,33 @@
 [
  {
+  "id": "2136951193494839677",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@javpixel_art You have 10 mins",
+  "media": [],
+  "created_at": "2026-12-26T22:24:01+00:00",
+  "in_reply_to": "2136950726089949499",
+  "url": "https://x.com/thsottiaux/status/2136951193494839677",
+  "likes": 529,
+  "replies": 93,
+  "priority": 0,
+  "tags": [
+   "usage",
+   "reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux Wait bro , I still have 27%.",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": "2026-12-26T22:34:00Z"
+  },
+  "zh": "额度将在约10分钟后重置，请留意恢复时间。"
+ },
+ {
   "id": "2136950577896870018",
   "handle": "thsottiaux",
   "kind": "reply",

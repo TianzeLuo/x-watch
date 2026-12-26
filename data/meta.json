@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-26T22:22:04+00:00",
- "last_run": "2026-12-26T22:22:04+00:00",
+ "generated_at": "2026-12-26T22:51:57+00:00",
+ "last_run": "2026-12-26T22:51:57+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -16,25 +16,25 @@
  ],
  "counts": {
   "fetched": 72,
-  "new": 2,
-  "kept": 2,
+  "new": 1,
+  "kept": 1,
   "dropped": 0,
   "retweets": 0,
   "context": 1,
-  "llm_calls": 2,
+  "llm_calls": 1,
   "llm_degraded": 0
  },
- "total_items": 61,
+ "total_items": 62,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
   "codex": {
    "phase": "announce",
-   "at": "2026-12-26T22:00:00Z",
-   "event_at": "2026-12-26T22:21:35+00:00",
-   "zh": "Codex 额度预计 15 分钟后恢复，稍等即可。",
-   "text": "Give it 15 mins, should be all set",
-   "url": "https://x.com/thsottiaux/status/2136950577896870018",
+   "at": "2026-12-26T22:34:00Z",
+   "event_at": "2026-12-26T22:24:01+00:00",
+   "zh": "额度将在约10分钟后重置，请留意恢复时间。",
+   "text": "@javpixel_art You have 10 mins",
+   "url": "https://x.com/thsottiaux/status/2136951193494839677",
    "handle": "thsottiaux",
    "product": "codex",
    "phase_view": "due"
@@ -43,10 +43,10 @@
  },
  "resets_last": {
   "codex": {
-   "event_at": "2026-12-26T22:00:00+00:00",
+   "event_at": "2026-12-26T22:34:00+00:00",
    "confirmed": false,
-   "zh": "Codex 额度预计 15 分钟后恢复，稍等即可。",
-   "url": "https://x.com/thsottiaux/status/2136950577896870018"
+   "zh": "额度将在约10分钟后重置，请留意恢复时间。",
+   "url": "https://x.com/thsottiaux/status/2136951193494839677"
   },
   "antigravity": {
    "event_at": "2026-12-24T22:51:24+00:00",
