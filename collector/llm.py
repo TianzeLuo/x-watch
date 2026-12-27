@@ -9,16 +9,19 @@ from __future__ import annotations
 
 import json
 from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 
 import httpx
 
 from . import config as cfg_mod
 
-PROMPT_VERSION = 5
+PROMPT_VERSION = 6
 
 SYSTEM = """你是给一位订阅了 Codex 和 Antigravity 的工程师做信息过滤的助手。
 给你一条 X 上的帖子（回复会附带被回复的原文），作者是这两个产品的负责人。
-输入里的 posted_at 是这条推文的发布时间，now 是当前时间。**解析 tomorrow / tonight / EOD 这类相对时间时，基准是 posted_at，不是 now。**
+输入里的 posted_at 是这条推文的 UTC 发布时间，posted_at_pacific 是作者当地（太平洋时间）的发布时间，
+now 是当前时间。**解析 today / tomorrow / tonight / EOD 这类相对时间时，必须用 posted_at_pacific 的当地日期，不能用 UTC 日期，也不能用 now。**
+跨过 UTC 零点的帖子最容易错：UTC 已经是 12/27，但当地还是 12/26，这时 "tomorrow" 指的是 12/27（当地）。
 请输出严格 JSON：
 
 {"priority": 0|1|2, "zh": "一句话中文摘要", "tags": ["英文关键词"], "reset": null | {"product": "codex"|"antigravity", "phase": "announce"|"done", "at": "ISO8601 UTC"|null}}
@@ -28,7 +31,9 @@ priority：
 1 = 新功能、版本更新、路线图、使用技巧 —— 稍后想看
 2 = 闲聊、客套、玩笑、无实质内容的社交回复 —— 丢弃
 
-reset：只有当作者明确谈到**额度 / 配额 / 用量上限的重置、清零、追加、发放**时才填，否则必须是 null。
+reset：只有当作者明确谈到**面向所有用户（或某个订阅档位整体）的额度 / 配额 / 用量上限的重置、清零、追加、发放**时才填，否则必须是 null。
+回复某个具体用户的一对一说明不算：像 "Give it 15 mins"、"You have 10 mins"、"Was stuck, got through"、
+"your quota is back" 这种只是在说某个人账号的状态，reset 必须是 null。
 单独出现 "limit"、"capacity"、"rate" 这类词但不是在讲额度事件，不算。
 - product：讲 OpenAI 的 Codex / ChatGPT 额度 → "codex"；讲 Google Antigravity 里的 Gemini 额度 → "antigravity"。
   作者归属优先：@thsottiaux 是 OpenAI（Codex），@_mohansolo 是 Google（Antigravity）；
@@ -36,7 +41,7 @@ reset：只有当作者明确谈到**额度 / 配额 / 用量上限的重置、�
 - phase："announce" = 预告将来发生（tomorrow / will reset / around 4pm / later today 这类未来时）；
          "done" = 已经发生或正在发生（is done / has been reset / resetting now / all done / reset is online）。
 - at：帖子里给了具体时间或可推算时间时，换算成 **UTC** 的 ISO8601（精确到小时，如 "2026-12-08T00:00:00Z"）。
-      先按 posted_at 推出日期，再换算成 UTC；推算不出来就给 null。
+      先按 posted_at_pacific 的当地日期推出日期，再换算成 UTC；推算不出来就给 null。
       没有时间点的完成通知（例如 "Banked reset is online"）：phase=done，at=null。
 
 规则：
@@ -55,6 +60,8 @@ reset：只有当作者明确谈到**额度 / 配额 / 用量上限的重置、�
   "Banked reset is online" → {"product":"codex","phase":"done","at":null}
   "Back to 100%. What will you do this weekend?"（pending_reset 非空时）
     → {"product":"codex","phase":"done","at":null}
+  posted_at_pacific = 2026-12-26T17:21-08:00 时发 "Tomorrow ... Lands by 4pm PST."
+    → at = 2026-12-28T00:00:00Z（当地时间 12/27 16:00），不是 12/29
 - 如果一条推文既宣布"刚刚完成了一次重置"，又说"明天再重置一次"，phase 取 announce（未来那次更有用）。
 - 拿不准时 priority 给 1，reset 给 null。
 """
@@ -130,10 +137,28 @@ def _parse_json(content: str) -> dict | None:
     }
 
 
+_PACIFIC = ZoneInfo("America/Los_Angeles")
+
+
+def _pacific_local(iso: str | None) -> str | None:
+    if not iso:
+        return None
+    try:
+        dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(_PACIFIC).isoformat(timespec="minutes")
+
+
 def _call(client: httpx.Client, cfg, item: dict) -> dict | None:
     payload = {
         "now": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "posted_at": item.get("created_at"),
+        # 作者在太平洋时区；跨过 UTC 零点的帖子（UTC 已经是明天、当地还是今天）
+        # 必须按当地日期解析 tomorrow/today，否则会整整错一天
+        "posted_at_pacific": _pacific_local(item.get("created_at")),
         "handle": item["handle"],
         "kind": "reply" if item.get("kind") == "reply" else "post",
         "text": item["text"],

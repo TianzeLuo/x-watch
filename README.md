@@ -81,7 +81,8 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 
 - `product`：`codex` 或 `antigravity`，作者归属优先（`@thsottiaux` → Codex，`@_mohansolo` → Antigravity）。
 - `phase`：`announce`（预告将来）/ `done`（已完成）。
-- `at`：预告时间，换算成 UTC；相对时间以**推文发布时间**为基准解析（"tomorrow 4pm PST" 取的是发帖次日，不是今天）。
+- `at`：预告时间，换算成 UTC；相对时间以**推文发布的太平洋当地时间**为基准解析
+  （"tomorrow 4pm PST" 取的是作者当地日期的次日——UTC 已经跨天但当地还是前一天时最容易错一天）。
 
 然后按时间顺序折叠，后发生的覆盖先发生的：
 
