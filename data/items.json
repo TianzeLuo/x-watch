@@ -1,5 +1,118 @@
 [
  {
+  "id": "2136995636528726368",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@ItzChickenYall Was stuck, got through",
+  "media": [],
+  "created_at": "2026-12-27T01:20:37+00:00",
+  "in_reply_to": "2136956708610036101",
+  "url": "https://x.com/thsottiaux/status/2136995636528726368",
+  "likes": 4,
+  "replies": 4,
+  "priority": 0,
+  "tags": [
+   "reset",
+   "quota"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux Where’s my Reset tibo 😡 😡 https://t.co/bRawrXMqFB",
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "此前卡住的额度重置已完成，你现在可以继续使用。"
+ },
+ {
+  "id": "2136995622184190262",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@SuperformerIbby @dawidziemba4 Was stuck, got through",
+  "media": [],
+  "created_at": "2026-12-27T01:20:34+00:00",
+  "in_reply_to": "2136972105686397273",
+  "url": "https://x.com/thsottiaux/status/2136995622184190262",
+  "likes": 0,
+  "replies": 1,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "quota reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@dawidziemba4 @thsottiaux I'm plus - nope",
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Codex 配额重置此前卡住，现已完成，额度应已恢复。"
+ },
+ {
+  "id": "2136995607223169235",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@whynot_actnow Was stuck, got through",
+  "media": [],
+  "created_at": "2026-12-27T01:20:30+00:00",
+  "in_reply_to": "2136975799735697528",
+  "url": "https://x.com/thsottiaux/status/2136995607223169235",
+  "likes": 10,
+  "replies": 4,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "usage reset",
+   "resolved"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux Oh no, this is a disaster. The deadline has passed and my limit hasn't been reset https://t.co/TWxpxxZzII",
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Codex 额度重置此前卡住，现已完成，额度应已恢复。"
+ },
+ {
+  "id": "2136995593327456383",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@YvonneL_YL Was stuck, got through",
+  "media": [],
+  "created_at": "2026-12-27T01:20:27+00:00",
+  "in_reply_to": "2136966799401132441",
+  "url": "https://x.com/thsottiaux/status/2136995593327456383",
+  "likes": 33,
+  "replies": 11,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "usage reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux Is this reset only for pro users? I saw no plus users got it…",
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "之前卡住的 Codex 额度重置已完成，Plus 用户也已收到。"
+ },
+ {
   "id": "2136951193494839677",
   "handle": "thsottiaux",
   "kind": "reply",
