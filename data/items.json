@@ -1,5 +1,28 @@
 [
  {
+  "id": "2137032230476333092",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "The holidays is putting our GPU fleet to the test. Didn't expect you all to have so much to do",
+  "media": [],
+  "created_at": "2026-12-27T03:46:02+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2137032230476333092",
+  "likes": 1050,
+  "replies": 350,
+  "priority": 1,
+  "tags": [
+   "GPU",
+   "capacity",
+   "holidays"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "假期使用量让 GPU 集群承压，未提额度重置或服务故障。"
+ },
+ {
   "id": "2136995950824673692",
   "handle": "thsottiaux",
   "kind": "tweet",
