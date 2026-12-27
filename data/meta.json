@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-27T01:52:08+00:00",
- "last_run": "2026-12-27T01:52:08+00:00",
+ "generated_at": "2026-12-27T03:32:54+00:00",
+ "last_run": "2026-12-27T03:32:54+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -16,23 +16,23 @@
  ],
  "counts": {
   "fetched": 72,
-  "new": 2,
-  "kept": 1,
-  "dropped": 1,
+  "new": 0,
+  "kept": 0,
+  "dropped": 0,
   "retweets": 0,
   "context": 0,
-  "llm_calls": 1,
+  "llm_calls": 0,
   "llm_degraded": 0
  },
- "total_items": 67,
+ "total_items": 60,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
   "codex": {
    "phase": "announce",
-   "at": "2026-12-29T00:00:00Z",
+   "at": "2026-12-28T00:00:00Z",
    "event_at": "2026-12-27T01:21:52+00:00",
-   "zh": "Plus 额度已重置，下一次预计明天太平洋时间下午4点前到账。",
+   "zh": "Plus额度重置已完成，明天太平洋时间下午4点前还会再重置。",
    "text": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
    "url": "https://x.com/thsottiaux/status/2136995950824673692",
    "handle": "thsottiaux",
@@ -43,15 +43,15 @@
  },
  "resets_last": {
   "codex": {
-   "event_at": "2026-12-27T01:20:37+00:00",
-   "confirmed": true,
-   "zh": "此前卡住的额度重置已完成，你现在可以继续使用。",
-   "url": "https://x.com/thsottiaux/status/2136995636528726368"
+   "event_at": "2026-12-27T00:00:00+00:00",
+   "confirmed": false,
+   "zh": "第二次 Codex 额度重置预计太平洋时间明日 16 点前完成。",
+   "url": "https://x.com/thsottiaux/status/2136595292728484104"
   },
   "antigravity": {
    "event_at": "2026-12-24T22:51:24+00:00",
    "confirmed": true,
-   "zh": "Antigravity 正在重置 Gemini 配额，周度刷新时间保持不变。",
+   "zh": "Antigravity 正在重置 Gemini 配额，原定每周刷新时间不变。",
    "url": "https://x.com/_mohansolo/status/2136233307503525904"
   }
  }

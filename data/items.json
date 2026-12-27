@@ -13,210 +13,19 @@
   "replies": 1166,
   "priority": 0,
   "tags": [
-   "Codex",
    "Plus",
-   "usage reset"
-  ],
-  "reason": "llm",
-  "backfill": false,
-  "name": "Tibo",
-  "reset": {
-   "product": "codex",
-   "phase": "announce",
-   "at": "2026-12-29T00:00:00Z"
-  },
-  "zh": "Plus 额度已重置，下一次预计明天太平洋时间下午4点前到账。"
- },
- {
-  "id": "2136995636528726368",
-  "handle": "thsottiaux",
-  "kind": "reply",
-  "retweet": false,
-  "text": "@ItzChickenYall Was stuck, got through",
-  "media": [],
-  "created_at": "2026-12-27T01:20:37+00:00",
-  "in_reply_to": "2136956708610036101",
-  "url": "https://x.com/thsottiaux/status/2136995636528726368",
-  "likes": 4,
-  "replies": 4,
-  "priority": 0,
-  "tags": [
-   "reset",
-   "quota"
-  ],
-  "reason": "llm",
-  "backfill": false,
-  "name": "Tibo",
-  "context": "@thsottiaux Where’s my Reset tibo 😡 😡 https://t.co/bRawrXMqFB",
-  "reset": {
-   "product": "codex",
-   "phase": "done",
-   "at": null
-  },
-  "zh": "此前卡住的额度重置已完成，你现在可以继续使用。"
- },
- {
-  "id": "2136995622184190262",
-  "handle": "thsottiaux",
-  "kind": "reply",
-  "retweet": false,
-  "text": "@SuperformerIbby @dawidziemba4 Was stuck, got through",
-  "media": [],
-  "created_at": "2026-12-27T01:20:34+00:00",
-  "in_reply_to": "2136972105686397273",
-  "url": "https://x.com/thsottiaux/status/2136995622184190262",
-  "likes": 0,
-  "replies": 1,
-  "priority": 0,
-  "tags": [
-   "Codex",
-   "quota reset"
-  ],
-  "reason": "llm",
-  "backfill": false,
-  "name": "Tibo",
-  "context": "@dawidziemba4 @thsottiaux I'm plus - nope",
-  "reset": {
-   "product": "codex",
-   "phase": "done",
-   "at": null
-  },
-  "zh": "Codex 配额重置此前卡住，现已完成，额度应已恢复。"
- },
- {
-  "id": "2136995607223169235",
-  "handle": "thsottiaux",
-  "kind": "reply",
-  "retweet": false,
-  "text": "@whynot_actnow Was stuck, got through",
-  "media": [],
-  "created_at": "2026-12-27T01:20:30+00:00",
-  "in_reply_to": "2136975799735697528",
-  "url": "https://x.com/thsottiaux/status/2136995607223169235",
-  "likes": 10,
-  "replies": 4,
-  "priority": 0,
-  "tags": [
-   "Codex",
-   "usage reset",
-   "resolved"
-  ],
-  "reason": "llm",
-  "backfill": false,
-  "name": "Tibo",
-  "context": "@thsottiaux Oh no, this is a disaster. The deadline has passed and my limit hasn't been reset https://t.co/TWxpxxZzII",
-  "reset": {
-   "product": "codex",
-   "phase": "done",
-   "at": null
-  },
-  "zh": "Codex 额度重置此前卡住，现已完成，额度应已恢复。"
- },
- {
-  "id": "2136995593327456383",
-  "handle": "thsottiaux",
-  "kind": "reply",
-  "retweet": false,
-  "text": "@YvonneL_YL Was stuck, got through",
-  "media": [],
-  "created_at": "2026-12-27T01:20:27+00:00",
-  "in_reply_to": "2136966799401132441",
-  "url": "https://x.com/thsottiaux/status/2136995593327456383",
-  "likes": 33,
-  "replies": 11,
-  "priority": 0,
-  "tags": [
-   "Codex",
-   "usage reset"
-  ],
-  "reason": "llm",
-  "backfill": false,
-  "name": "Tibo",
-  "context": "@thsottiaux Is this reset only for pro users? I saw no plus users got it…",
-  "reset": {
-   "product": "codex",
-   "phase": "done",
-   "at": null
-  },
-  "zh": "之前卡住的 Codex 额度重置已完成，Plus 用户也已收到。"
- },
- {
-  "id": "2136951193494839677",
-  "handle": "thsottiaux",
-  "kind": "reply",
-  "retweet": false,
-  "text": "@javpixel_art You have 10 mins",
-  "media": [],
-  "created_at": "2026-12-26T22:24:01+00:00",
-  "in_reply_to": "2136950726089949499",
-  "url": "https://x.com/thsottiaux/status/2136951193494839677",
-  "likes": 529,
-  "replies": 93,
-  "priority": 0,
-  "tags": [
-   "usage",
-   "reset"
-  ],
-  "reason": "llm",
-  "backfill": false,
-  "name": "Tibo",
-  "context": "@thsottiaux Wait bro , I still have 27%.",
-  "reset": {
-   "product": "codex",
-   "phase": "announce",
-   "at": "2026-12-26T22:34:00Z"
-  },
-  "zh": "额度将在约10分钟后重置，请留意恢复时间。"
- },
- {
-  "id": "2136950577896870018",
-  "handle": "thsottiaux",
-  "kind": "reply",
-  "retweet": false,
-  "text": "Give it 15 mins, should be all set",
-  "media": [],
-  "created_at": "2026-12-26T22:21:35+00:00",
-  "in_reply_to": "2136950463580999714",
-  "url": "https://x.com/thsottiaux/status/2136950577896870018",
-  "likes": 16,
-  "replies": 0,
-  "priority": 0,
-  "tags": [
-   "Codex",
    "quota",
    "reset"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
-  "context": "It is time",
   "reset": {
    "product": "codex",
    "phase": "announce",
-   "at": "2026-12-26T22:00:00Z"
+   "at": "2026-12-28T00:00:00Z"
   },
-  "zh": "Codex 额度预计 15 分钟后恢复，稍等即可。"
- },
- {
-  "id": "2136950463580999714",
-  "handle": "thsottiaux",
-  "kind": "tweet",
-  "retweet": false,
-  "text": "It is time",
-  "media": [],
-  "created_at": "2026-12-26T22:21:07+00:00",
-  "in_reply_to": null,
-  "url": "https://x.com/thsottiaux/status/2136950463580999714",
-  "likes": 363,
-  "replies": 133,
-  "priority": 1,
-  "tags": [
-   "ambiguous"
-  ],
-  "reason": "llm",
-  "backfill": false,
-  "name": "Tibo",
-  "zh": "作者称“是时候了”，但未明确说明具体事项。"
+  "zh": "Plus额度重置已完成，明天太平洋时间下午4点前还会再重置。"
  },
  {
   "id": "2136595292728484104",
@@ -233,8 +42,7 @@
   "priority": 0,
   "tags": [
    "Codex",
-   "quota",
-   "reset"
+   "usage reset"
   ],
   "reason": "llm",
   "backfill": false,
@@ -244,7 +52,7 @@
    "phase": "announce",
    "at": "2026-12-27T00:00:00Z"
   },
-  "zh": "第二次额度重置预计太平洋时间明天下午4点前完成。"
+  "zh": "第二次 Codex 额度重置预计太平洋时间明日 16 点前完成。"
  },
  {
   "id": "2136547424890200433",
@@ -272,7 +80,7 @@
    "phase": "announce",
    "at": "2026-12-25T21:00:00Z"
   },
-  "zh": "Codex 额度预计今天太平洋时间下午1点前重置，近期可恢复使用。"
+  "zh": "Codex 额度重置预计今天太平洋时间下午1点前完成。"
  },
  {
   "id": "2136233307503525904",
@@ -301,7 +109,7 @@
    "phase": "done",
    "at": null
   },
-  "zh": "Antigravity 正在重置 Gemini 配额，周度刷新时间保持不变。"
+  "zh": "Antigravity 正在重置 Gemini 配额，原定每周刷新时间不变。"
  },
  {
   "id": "2136201502851207356",
@@ -318,15 +126,15 @@
   "priority": 1,
   "tags": [
    "Antigravity",
-   "quota",
+   "Gemini",
    "pay-as-you-go",
-   "prepay"
+   "quota"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Varun Mohan",
   "context": "The new Gemini Team Premium onboarding for @antigravity is nice but I need a way to seamless transition to API credits / costs when out of quota\n\ncc @OfficialLoganK @_mohansolo I'm trying to tokenmaxx over here pls halp",
-  "zh": "Antigravity 用量耗尽后可切换按量付费并预购额度，避免中断使用。"
+  "zh": "用完 Gemini 配额后可切换按量付费并预充值，需私信咨询。"
  },
  {
   "id": "2135894450614550969",
@@ -343,12 +151,14 @@
   "priority": 1,
   "tags": [
    "sound generation",
-   "creative tools"
+   "animation",
+   "game development",
+   "podcasts"
   ],
   "reason": "llm",
   "backfill": false,
   "name": "Tibo",
-  "zh": "现在可以为动画、游戏、播客和视频生成声音，拓展创作用途。"
+  "zh": "现在可为动画、游戏、播客和视频生成音效，扩展了创作用途。"
  },
  {
   "id": "2135243751832363451",
