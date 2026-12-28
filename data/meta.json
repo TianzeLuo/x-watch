@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-28T19:51:48+00:00",
- "last_run": "2026-12-28T19:51:48+00:00",
+ "generated_at": "2026-12-28T21:22:07+00:00",
+ "last_run": "2026-12-28T21:22:07+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -16,15 +16,15 @@
  ],
  "counts": {
   "fetched": 73,
-  "new": 0,
-  "kept": 0,
-  "dropped": 0,
-  "retweets": 0,
+  "new": 3,
+  "kept": 1,
+  "dropped": 2,
+  "retweets": 1,
   "context": 0,
-  "llm_calls": 0,
+  "llm_calls": 1,
   "llm_degraded": 0
  },
- "total_items": 62,
+ "total_items": 63,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
@@ -39,7 +39,17 @@
    "product": "codex",
    "phase_view": "done"
   },
-  "antigravity": null
+  "antigravity": {
+   "phase": "done",
+   "at": null,
+   "event_at": "2026-12-28T21:11:06+00:00",
+   "zh": "正在为所有 Antigravity 用户追加 Gemini 配额，周刷新时间不变。",
+   "text": "Resetting Gemini quota again for all Antigravity users without changing weekly refresh time!\n\nWant to give you all one final push with Neon and Helium for the end of the year!\n\nOnce again, very thankful to all our users for building with us and trusting us 🙂",
+   "url": "https://x.com/_mohansolo/status/2137657618319728735",
+   "handle": "_mohansolo",
+   "product": "antigravity",
+   "phase_view": "done"
+  }
  },
  "resets_last": {
   "codex": {
@@ -49,10 +59,10 @@
    "url": "https://x.com/thsottiaux/status/2137338978378641753"
   },
   "antigravity": {
-   "event_at": "2026-12-24T22:51:24+00:00",
+   "event_at": "2026-12-28T21:11:06+00:00",
    "confirmed": true,
-   "zh": "Antigravity 正在重置 Gemini 配额，原定每周刷新时间不变。",
-   "url": "https://x.com/_mohansolo/status/2136233307503525904"
+   "zh": "正在为所有 Antigravity 用户追加 Gemini 配额，周刷新时间不变。",
+   "url": "https://x.com/_mohansolo/status/2137657618319728735"
   }
  }
 }

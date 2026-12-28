@@ -1,5 +1,33 @@
 [
  {
+  "id": "2137657618319728735",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Resetting Gemini quota again for all Antigravity users without changing weekly refresh time!\n\nWant to give you all one final push with Neon and Helium for the end of the year!\n\nOnce again, very thankful to all our users for building with us and trusting us 🙂",
+  "media": [],
+  "created_at": "2026-12-28T21:11:06+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2137657618319728735",
+  "likes": 913,
+  "replies": 164,
+  "priority": 0,
+  "tags": [
+   "Antigravity",
+   "Gemini",
+   "quota reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "reset": {
+   "product": "antigravity",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "正在为所有 Antigravity 用户追加 Gemini 配额，周刷新时间不变。"
+ },
+ {
   "id": "2137338978378641753",
   "handle": "thsottiaux",
   "kind": "tweet",
