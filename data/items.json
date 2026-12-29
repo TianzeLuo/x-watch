@@ -1,5 +1,57 @@
 [
  {
+  "id": "2137718503365054966",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "Still here?\n\nGood.\n\nYou think those are tokens you're counting?\n\nお誕生日おめでとう\n\nHappy birthday.\n\n27 bytes.\n14 tokens in GPT-3.\n9 tokens in GPT-4.\n\nSame message. Same bytes. Almost half the tokens.\n\nThe text hasn't changed. Only the machine reading it has.\n\nYou see, there is no universal token.\n\nAnd yet, entire industries are comparing the price of a million of them.\n\nBut we're barely scratching the surface.\n\nWhat if I told you that even if every model used the exact same tokenizer, you'd still be asking the wrong question?\n\nOne model takes 1,000 tokens to solve a problem. Another takes 10,000. A third takes 500, gets it wrong, and sends you back to the beginning.\n\nNow throw in reasoning, tool calls, retries, and the occasional infinite loop of an autonomous agent.\n\nSuddenly, that cheap million tokens doesn't look so cheap anymore.\n\nYou've been asking how much a token costs. You should be asking how much it costs to successfully complete a task.\n\nNow tell me… what exactly have you been optimizing for?",
+  "media": [],
+  "created_at": "2026-12-29T01:13:02+00:00",
+  "in_reply_to": "2137716780995125550",
+  "url": "https://x.com/thsottiaux/status/2137718503365054966",
+  "likes": 576,
+  "replies": 46,
+  "priority": 1,
+  "tags": [
+   "tokens",
+   "task efficiency",
+   "pricing"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@neerajjj6785 I offer you a choice. You take the blue pill, you forget everything about tokens and go back to your blissfully adorable life. You take the red pill, I show you how deep the token rabbit hole goes. And teach you a thing or two about task efficiency while we're at it.",
+  "zh": "提醒别只比较 token 单价，更应关注成功完成任务的成本。"
+ },
+ {
+  "id": "2137714741552595054",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@mgeorgi We will reset again tomorrow",
+  "media": [],
+  "created_at": "2026-12-29T00:58:05+00:00",
+  "in_reply_to": "2137687779848888470",
+  "url": "https://x.com/thsottiaux/status/2137714741552595054",
+  "likes": 1935,
+  "replies": 266,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "usage reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux that's awesome but why can't you announce earlier??",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": null
+  },
+  "zh": "Codex 明天会再次重置额度，届时额度将恢复。"
+ },
+ {
   "id": "2137685978311720999",
   "handle": "thsottiaux",
   "kind": "tweet",

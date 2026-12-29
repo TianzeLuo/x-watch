@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-28T23:21:54+00:00",
- "last_run": "2026-12-28T23:21:54+00:00",
+ "generated_at": "2026-12-29T01:22:03+00:00",
+ "last_run": "2026-12-29T01:22:03+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -16,25 +16,25 @@
  ],
  "counts": {
   "fetched": 73,
-  "new": 1,
-  "kept": 1,
+  "new": 3,
+  "kept": 2,
   "dropped": 0,
   "retweets": 0,
-  "context": 0,
-  "llm_calls": 1,
+  "context": 3,
+  "llm_calls": 3,
   "llm_degraded": 0
  },
- "total_items": 64,
+ "total_items": 66,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
   "codex": {
    "phase": "announce",
-   "at": "2026-12-29T00:00:00Z",
-   "event_at": "2026-12-28T23:03:48+00:00",
-   "zh": "Codex 额度重置预计太平洋时间下午4点，稍后可用额度恢复。",
-   "text": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
-   "url": "https://x.com/thsottiaux/status/2137685978311720999",
+   "at": null,
+   "event_at": "2026-12-29T00:58:05+00:00",
+   "zh": "Codex 明天会再次重置额度，届时额度将恢复。",
+   "text": "@mgeorgi We will reset again tomorrow",
+   "url": "https://x.com/thsottiaux/status/2137714741552595054",
    "handle": "thsottiaux",
    "product": "codex",
    "phase_view": "announce"
@@ -53,10 +53,10 @@
  },
  "resets_last": {
   "codex": {
-   "event_at": "2026-12-28T00:04:56+00:00",
-   "confirmed": true,
-   "zh": "额度重置已触发，预计10至15分钟后生效。",
-   "url": "https://x.com/thsottiaux/status/2137338978378641753"
+   "event_at": "2026-12-29T00:00:00+00:00",
+   "confirmed": false,
+   "zh": "Codex 额度重置预计太平洋时间下午4点，稍后可用额度恢复。",
+   "url": "https://x.com/thsottiaux/status/2137685978311720999"
   },
   "antigravity": {
    "event_at": "2026-12-28T21:11:06+00:00",
