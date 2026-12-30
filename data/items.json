@@ -1,5 +1,29 @@
 [
  {
+  "id": "2138408635751706986",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "It's been just about a week since launch and mobile usage is growing very quickly on Antigravity. We already cleared a million installs on Android 🚀\n\nWe've rapidly improved the remote and mobile experience and expect a ton more improvements very soon!",
+  "media": [],
+  "created_at": "2026-12-30T22:55:23+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2138408635751706986",
+  "likes": 485,
+  "replies": 134,
+  "priority": 1,
+  "tags": [
+   "Antigravity",
+   "Android",
+   "mobile",
+   "installs"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "zh": "Antigravity 安卓安装量突破百万，移动端体验持续改进。"
+ },
+ {
   "id": "2137980066672112019",
   "handle": "thsottiaux",
   "kind": "tweet",
