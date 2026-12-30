@@ -1,5 +1,29 @@
 [
  {
+  "id": "2138418160546218012",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "A couple things!\n\n- Luna is by itself very cheap (80 times less on a per token basis).\n- You are showing the messages part of the dashboard, not the usage part. I doubt that this is translating into much usage, it should be ~ 0.1% of total weekly usage.\n- The increase is due to Luna being used for progress labels, which are update summaries shown while the main thread is going and we made some changes to it recently where it is more frequent for long tasks.\n\nAnd I think that should all in all answer your concerns.",
+  "media": [],
+  "created_at": "2026-12-30T23:33:14+00:00",
+  "in_reply_to": "2138403442729300359",
+  "url": "https://x.com/thsottiaux/status/2138418160546218012",
+  "likes": 120,
+  "replies": 24,
+  "priority": 1,
+  "tags": [
+   "Luna",
+   "usage",
+   "progress labels"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux Yes, but that is only part of it. And you really suggesting that the VAST majority of my usage went to titles and small tasks? REALLY? Did you LOOK at the chart? https://t.co/O6is1B5zAJ",
+  "zh": "解释 Luna 进度摘要导致用量增加，但占总周用量约 0.1%。"
+ },
+ {
   "id": "2138408635751706986",
   "handle": "_mohansolo",
   "kind": "tweet",
