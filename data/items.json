@@ -1,5 +1,32 @@
 [
  {
+  "id": "2138759663550452084",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "5pm PST",
+  "media": [],
+  "created_at": "2026-12-31T22:10:14+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2138759663550452084",
+  "likes": 2483,
+  "replies": 466,
+  "priority": 0,
+  "tags": [
+   "codex",
+   "usage reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": "2027-01-01T01:00:00Z"
+  },
+  "zh": "Codex 额度预计太平洋时间下午5点重置。"
+ },
+ {
   "id": "2138708920264990785",
   "handle": "thsottiaux",
   "kind": "reply",
