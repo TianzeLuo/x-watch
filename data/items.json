@@ -1,5 +1,53 @@
 [
  {
+  "id": "2138708920264990785",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "Great questions. Let me go through them one by one\n\n> You mentioned the data reached your servers but went unused. Was that data retained anywhere, including logs or backups? And will previously collected data be permanently deleted?\n\nData was stored without processing. All data that unintentionally made it to our servers is in the process of being deleted and that deletion will be completed today.\n\n> Also, when did OpenAI first become aware of this issue?\n\nWe became aware of it a couple of hours ago some time after 7:30am, after which the investigation immediately started to understand the issue. We receive a too many GitHub issues to go through, but I am looking with the team for better ways to surface issues filed that are related to privacy & security.\n\n> Given that this dates back to June, will affected users be able to determine what information was collected from their machines?\n\nWe're deleting the data that made it to the servers by mistake and will not retain the data or any information about the data itself, which means that we won't be able to provide this information.",
+  "media": [],
+  "created_at": "2026-12-31T18:48:36+00:00",
+  "in_reply_to": "2138706227781632091",
+  "url": "https://x.com/thsottiaux/status/2138708920264990785",
+  "likes": 32,
+  "replies": 5,
+  "priority": 0,
+  "tags": [
+   "privacy",
+   "security",
+   "data deletion"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "Appreciate you addressing this, Tibo.\n\nI've been conducting my own independent investigation on Windows today and our findings regarding the separate desktop analytics implementation appear consistent with your explanation.\n\nI do have a few questions.\n\nYou mentioned the data reached your servers but went unused. Was that data retained anywhere, including logs or backups? And will previously collec",
+  "zh": "误传至服务器的数据未处理，正在删除并预计今天完成；不会保留相关信息。"
+ },
+ {
+  "id": "2138705110570336332",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "On https://t.co/zSr65Ut903\n\nFirst, if you have training turned off in Codex, we don’t use your data to train our models. We enforce this on the server, regardless of what the client sends us. We’ve confirmed that this was respected here as well.\n\nNow, about the Git diffs. I just went through the code with the team. In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks. The data reaches the servers, after which it goes unused. Overall, that’s a pretty unfortunate mistake and isn’t what you would expect to happen.\n\nWe’ve disabled the feature and deployed a server-side change to discard these events. We’re also refactoring how we handle these settings so individual features can’t accidentally bypass them.\n\nAs part of this, we’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on. Our intent here is that you can disable all data collection outside of what’s strictly necessary for the normal functioning of the agent.",
+  "media": [],
+  "created_at": "2026-12-31T18:33:28+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2138705110570336332",
+  "likes": 2523,
+  "replies": 528,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "privacy",
+   "analytics",
+   "Git diffs"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "zh": "Codex 曾在关闭分析时上传本地代码变更，现已禁用并修复服务器处理；将审计并公布数据收集清单。"
+ },
+ {
   "id": "2138509638547222619",
   "handle": "thsottiaux",
   "kind": "reply",
