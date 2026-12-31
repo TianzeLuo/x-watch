@@ -1,5 +1,33 @@
 [
  {
+  "id": "2138488687654748540",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was going down as you used it and intervened on several occasions.\n\nYou shouldn’t have to turn on notifications on X to understand whether you’re going to bed tonight. I don’t think that’s right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide when to reset your rate limits. In this particular case, that human was me.\n\nHaving reviewed the logs, I can confirm the rate limit worked exactly as intended until I disabled it.\n\nI know some of you trust me less now when I say that was the last reset of the year. I get it and an apology won’t fix that alone. In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+  "media": [],
+  "created_at": "2026-12-31T04:13:28+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2138488687654748540",
+  "likes": 3318,
+  "replies": 736,
+  "priority": 0,
+  "tags": [
+   "usage",
+   "rate limits",
+   "reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": null
+  },
+  "zh": "作者已安排明天再次重置额度，Codex 用户将获得新一轮用量。"
+ },
+ {
   "id": "2138418160546218012",
   "handle": "thsottiaux",
   "kind": "reply",
