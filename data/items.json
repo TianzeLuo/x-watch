@@ -1,5 +1,33 @@
 [
  {
+  "id": "2138509638547222619",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@Cowsep Tomorrow = Reset",
+  "media": [],
+  "created_at": "2026-12-31T05:36:44+00:00",
+  "in_reply_to": "2138489810193146206",
+  "url": "https://x.com/thsottiaux/status/2138509638547222619",
+  "likes": 689,
+  "replies": 85,
+  "priority": 0,
+  "tags": [
+   "Codex",
+   "usage reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "@thsottiaux bro Im so tired that I can't understand if your tweet is sarcastic or not so now I have chatgpt summarizing it for me",
+  "reset": {
+   "product": "codex",
+   "phase": "announce",
+   "at": null
+  },
+  "zh": "Codex 额度明天重置，今天剩余用量需留意。"
+ },
+ {
   "id": "2138488687654748540",
   "handle": "thsottiaux",
   "kind": "tweet",
