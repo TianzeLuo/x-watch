@@ -1,5 +1,33 @@
 [
  {
+  "id": "2139131737057951781",
+  "handle": "_mohansolo",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Hi, I am Varun and I'm starting the year with a reset for all Gemini quota on Antigravity.\n\n2026 had so many updates to the product but 2027 will make it seem like a slow year 😀",
+  "media": [],
+  "created_at": "2027-01-01T22:48:43+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/_mohansolo/status/2139131737057951781",
+  "likes": 328,
+  "replies": 68,
+  "priority": 0,
+  "tags": [
+   "Antigravity",
+   "Gemini",
+   "quota reset"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Varun Mohan",
+  "reset": {
+   "product": "antigravity",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Antigravity 全体 Gemini 额度已重置，用户可重新使用额度。"
+ },
+ {
   "id": "2138880492208574536",
   "handle": "thsottiaux",
   "kind": "reply",

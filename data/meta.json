@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2027-01-01T22:21:49+00:00",
- "last_run": "2027-01-01T22:21:49+00:00",
+ "generated_at": "2027-01-01T22:51:56+00:00",
+ "last_run": "2027-01-01T22:51:56+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -15,16 +15,16 @@
   }
  ],
  "counts": {
-  "fetched": 74,
-  "new": 0,
-  "kept": 0,
-  "dropped": 0,
+  "fetched": 75,
+  "new": 2,
+  "kept": 1,
+  "dropped": 1,
   "retweets": 0,
   "context": 0,
-  "llm_calls": 0,
+  "llm_calls": 1,
   "llm_degraded": 0
  },
- "total_items": 76,
+ "total_items": 77,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
@@ -39,7 +39,17 @@
    "product": "codex",
    "phase_view": "done"
   },
-  "antigravity": null
+  "antigravity": {
+   "phase": "done",
+   "at": null,
+   "event_at": "2027-01-01T22:48:43+00:00",
+   "zh": "Antigravity 全体 Gemini 额度已重置，用户可重新使用额度。",
+   "text": "Hi, I am Varun and I'm starting the year with a reset for all Gemini quota on Antigravity.\n\n2026 had so many updates to the product but 2027 will make it seem like a slow year 😀",
+   "url": "https://x.com/_mohansolo/status/2139131737057951781",
+   "handle": "_mohansolo",
+   "product": "antigravity",
+   "phase_view": "done"
+  }
  },
  "resets_last": {
   "codex": {
@@ -49,10 +59,10 @@
    "url": "https://x.com/thsottiaux/status/2138805081932001443"
   },
   "antigravity": {
-   "event_at": "2026-12-28T21:11:06+00:00",
+   "event_at": "2027-01-01T22:48:43+00:00",
    "confirmed": true,
-   "zh": "正在为所有 Antigravity 用户追加 Gemini 配额，周刷新时间不变。",
-   "url": "https://x.com/_mohansolo/status/2137657618319728735"
+   "zh": "Antigravity 全体 Gemini 额度已重置，用户可重新使用额度。",
+   "url": "https://x.com/_mohansolo/status/2139131737057951781"
   }
  }
 }
