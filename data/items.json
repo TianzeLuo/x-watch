@@ -1,5 +1,28 @@
 [
  {
+  "id": "2138880492208574536",
+  "handle": "thsottiaux",
+  "kind": "reply",
+  "retweet": false,
+  "text": "@stephendayai Update on deletion, we've gone through the setup and have started batch deletion. This will take an estimate of 5 days to complete at current pace and we're looking at ways to speed it up.",
+  "media": [],
+  "created_at": "2027-01-01T06:10:22+00:00",
+  "in_reply_to": "2138708920264990785",
+  "url": "https://x.com/thsottiaux/status/2138880492208574536",
+  "likes": 50,
+  "replies": 8,
+  "priority": 1,
+  "tags": [
+   "data deletion",
+   "privacy"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "context": "Great questions. Let me go through them one by one\n\n> You mentioned the data reached your servers but went unused. Was that data retained anywhere, including logs or backups? And will previously collected data be permanently deleted?\n\nData was stored without processing. All data that unintentionally made it to our servers is in the process of being deleted and that deletion will be completed today",
+  "zh": "误收集数据已开始批量删除，预计还需5天完成。"
+ },
+ {
   "id": "2138805081932001443",
   "handle": "thsottiaux",
   "kind": "tweet",
