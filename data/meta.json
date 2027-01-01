@@ -1,7 +1,7 @@
 {
  "title": "x-watch",
- "generated_at": "2026-12-31T22:21:54+00:00",
- "last_run": "2026-12-31T22:21:54+00:00",
+ "generated_at": "2027-01-01T01:21:56+00:00",
+ "last_run": "2027-01-01T01:21:56+00:00",
  "status": "ok",
  "error": null,
  "accounts": [
@@ -24,29 +24,29 @@
   "llm_calls": 1,
   "llm_degraded": 0
  },
- "total_items": 74,
+ "total_items": 75,
  "llm_enabled": true,
  "heartbeat_minutes": 180,
  "resets": {
   "codex": {
-   "phase": "announce",
-   "at": "2027-01-01T01:00:00Z",
-   "event_at": "2026-12-31T22:10:14+00:00",
-   "zh": "Codex 额度预计太平洋时间下午5点重置。",
-   "text": "5pm PST",
-   "url": "https://x.com/thsottiaux/status/2138759663550452084",
+   "phase": "done",
+   "at": null,
+   "event_at": "2027-01-01T01:10:43+00:00",
+   "zh": "Codex 年初已重置所有用户用量，可开始使用新额度。",
+   "text": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
+   "url": "https://x.com/thsottiaux/status/2138805081932001443",
    "handle": "thsottiaux",
    "product": "codex",
-   "phase_view": "announce"
+   "phase_view": "done"
   },
   "antigravity": null
  },
  "resets_last": {
   "codex": {
-   "event_at": "2026-12-29T00:00:00+00:00",
-   "confirmed": false,
-   "zh": "Codex 额度重置预计太平洋时间下午4点，稍后可用额度恢复。",
-   "url": "https://x.com/thsottiaux/status/2137685978311720999"
+   "event_at": "2027-01-01T01:10:43+00:00",
+   "confirmed": true,
+   "zh": "Codex 年初已重置所有用户用量，可开始使用新额度。",
+   "url": "https://x.com/thsottiaux/status/2138805081932001443"
   },
   "antigravity": {
    "event_at": "2026-12-28T21:11:06+00:00",

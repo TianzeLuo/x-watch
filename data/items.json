@@ -1,5 +1,33 @@
 [
  {
+  "id": "2138805081932001443",
+  "handle": "thsottiaux",
+  "kind": "tweet",
+  "retweet": false,
+  "text": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
+  "media": [],
+  "created_at": "2027-01-01T01:10:43+00:00",
+  "in_reply_to": null,
+  "url": "https://x.com/thsottiaux/status/2138805081932001443",
+  "likes": 5440,
+  "replies": 1131,
+  "priority": 0,
+  "tags": [
+   "usage reset",
+   "Codex",
+   "New Year"
+  ],
+  "reason": "llm",
+  "backfill": false,
+  "name": "Tibo",
+  "reset": {
+   "product": "codex",
+   "phase": "done",
+   "at": null
+  },
+  "zh": "Codex 年初已重置所有用户用量，可开始使用新额度。"
+ },
+ {
   "id": "2138759663550452084",
   "handle": "thsottiaux",
   "kind": "tweet",
